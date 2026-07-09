@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import SmoothScroll from "@/components/portfolio/smooth-scroll";
+import CustomCursor from "@/components/portfolio/custom-cursor";
+import ScrollProgress from "@/components/portfolio/scroll-progress";
+import Navbar from "@/components/portfolio/navbar";
+import Footer from "@/components/portfolio/footer";
+import PageTransition from "@/components/portfolio/page-transition";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,9 +27,12 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Aarav Mehta — Full-Stack Engineer & Interface Designer",
+  title: {
+    default: "Aarav Mehta — Full-Stack Engineer & Interface Designer",
+    template: "%s · Aarav Mehta",
+  },
   description:
-    "Portfolio of Aarav Mehta, a full-stack engineer crafting performant, design-led web products with Next.js, TypeScript, and a love for motion.",
+    "Portfolio of Aarav Mehta — a full-stack engineer crafting performant, design-led web products with Next.js, TypeScript, and a love for motion.",
   keywords: [
     "Full-Stack Developer",
     "Next.js",
@@ -32,13 +41,16 @@ export const metadata: Metadata = {
     "Portfolio",
     "GSAP",
     "Interface Design",
+    "Aarav Mehta",
   ],
   authors: [{ name: "Aarav Mehta" }],
+  metadataBase: new URL("https://aaravmehta.dev"),
   openGraph: {
     title: "Aarav Mehta — Full-Stack Engineer",
     description:
       "Crafting performant, design-led web products with Next.js, TypeScript, and motion.",
     type: "website",
+    siteName: "Aarav Mehta",
   },
   twitter: {
     card: "summary_large_image",
@@ -58,8 +70,17 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased bg-background text-foreground grain`}
       >
-        {children}
-        <Toaster />
+        <SmoothScroll>
+          <CustomCursor />
+          <ScrollProgress />
+          <PageTransition />
+          <div className="relative z-10 min-h-screen flex flex-col">
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+          <Toaster />
+        </SmoothScroll>
       </body>
     </html>
   );

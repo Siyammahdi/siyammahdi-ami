@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/lib/data/portfolio";
-import Magnetic from "./magnetic";
+import Magnetic from "../magnetic";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -15,8 +16,7 @@ export default function Hero() {
 
   useGSAP(
     () => {
-      // Animate lines in after loader finishes
-      const tl = gsap.timeline({ delay: 0.1 });
+      const tl = gsap.timeline({ delay: 0.2 });
 
       tl.from(".hero-eyebrow", {
         y: 20,
@@ -40,7 +40,6 @@ export default function Hero() {
             y: 20,
             opacity: 0,
             duration: 0.7,
-            stagger: 0.1,
             ease: "power3.out",
           },
           0.6
@@ -53,24 +52,24 @@ export default function Hero() {
             duration: 0.7,
             ease: "power3.out",
           },
-          0.8
+          0.75
         )
         .from(
           ".hero-stat",
           {
-            y: 30,
+            y: 24,
             opacity: 0,
-            duration: 0.7,
-            stagger: 0.1,
+            duration: 0.6,
+            stagger: 0.08,
             ease: "power3.out",
           },
-          0.9
+          0.85
         )
         .from(
           ".hero-meta",
           {
             opacity: 0,
-            duration: 0.7,
+            duration: 0.6,
             ease: "power2.out",
           },
           1
@@ -79,26 +78,16 @@ export default function Hero() {
       // Subtle floating animation on the orbit badge
       gsap.to(".hero-orbit", {
         rotate: 360,
-        duration: 28,
+        duration: 32,
         repeat: -1,
         ease: "none",
         transformOrigin: "50% 50%",
       });
 
-      // Parallax on scroll
-      gsap.to(".hero-line", {
-        yPercent: -18,
-        ease: "none",
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 1,
-        },
-      });
-      gsap.to(".hero-side", {
-        yPercent: -30,
-        opacity: 0.4,
+      // Parallax on scroll — gentle, no overlap
+      gsap.to(".hero-content", {
+        yPercent: -10,
+        opacity: 0.6,
         ease: "none",
         scrollTrigger: {
           trigger: rootRef.current,
@@ -111,8 +100,6 @@ export default function Hero() {
     { scope: rootRef }
   );
 
-  const words = PROFILE.name.split(" ");
-
   return (
     <section
       ref={rootRef}
@@ -121,7 +108,7 @@ export default function Hero() {
     >
       {/* Background grid */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        className="pointer-events-none absolute inset-0 opacity-[0.05]"
         style={{
           backgroundImage:
             "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
@@ -129,13 +116,13 @@ export default function Hero() {
         }}
       />
 
-      {/* Glow */}
-      <div className="pointer-events-none absolute -top-32 right-0 h-[480px] w-[480px] rounded-full bg-lime/10 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 left-1/4 h-[360px] w-[360px] rounded-full bg-amber/10 blur-[120px]" />
+      {/* Glows */}
+      <div className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full bg-lime/8 blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/4 h-[320px] w-[320px] rounded-full bg-amber/8 blur-[120px]" />
 
-      <div className="relative mx-auto max-w-[1600px] w-full">
+      <div className="hero-content relative mx-auto max-w-[1600px] w-full">
         {/* Top eyebrow */}
-        <div className="hero-eyebrow flex items-center justify-between mb-10 lg:mb-16">
+        <div className="hero-eyebrow flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-12 lg:mb-16">
           <span className="tag-pill">
             <span className="dot" />
             {PROFILE.availability}
@@ -148,28 +135,18 @@ export default function Hero() {
         </div>
 
         {/* Headline */}
-        <h1 className="font-display text-[15vw] md:text-[12vw] lg:text-[10.5vw] leading-[0.86] tracking-[-0.03em] text-bone">
+        <h1 className="font-display text-[14vw] sm:text-[12vw] lg:text-[9.5vw] leading-[0.9] tracking-[-0.03em] text-bone">
           <span className="hero-line block overflow-hidden">
-            {words.map((w, i) => (
-              <span
-                key={i}
-                className="word inline-block mr-[0.18em] last:mr-0"
-              >
-                {w}
-              </span>
-            ))}
+            <span className="word inline-block mr-[0.18em]">{PROFILE.firstName}</span>
+            <span className="word inline-block italic text-lime">{PROFILE.lastName}</span>
           </span>
           <span className="hero-line block overflow-hidden">
-            <span className="word inline-block italic text-lime">
-              builds
-            </span>{" "}
+            <span className="word inline-block">builds</span>{" "}
             <span className="word inline-block">fast,</span>
           </span>
           <span className="hero-line block overflow-hidden">
             <span className="word inline-block">considered</span>{" "}
-            <span className="word inline-block italic text-amber">
-              software.
-            </span>
+            <span className="word inline-block italic text-amber">software.</span>
           </span>
         </h1>
 
@@ -177,45 +154,33 @@ export default function Hero() {
         <div className="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
           <div className="lg:col-span-7">
             <p className="hero-tag max-w-xl text-base lg:text-lg text-muted-foreground leading-relaxed text-balance">
-              {PROFILE.tagline}
+              {PROFILE.longTagline}
             </p>
             <div className="hero-cta mt-8 flex flex-wrap items-center gap-3">
               <Magnetic strength={0.4}>
-                <a
-                  href="#work"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document
-                      .querySelector("#work")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                  }}
+                <Link
+                  href="/work"
                   className="group inline-flex items-center gap-3 rounded-full bg-lime text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors"
                 >
                   See selected work
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-lime group-hover:rotate-45 transition-transform duration-500">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
-                </a>
+                </Link>
               </Magnetic>
               <Magnetic strength={0.3}>
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document
-                      .querySelector("#contact")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                  }}
+                <Link
+                  href="/about"
                   className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm text-bone hover:border-lime/60 hover:text-lime transition-colors"
                 >
-                  Start a conversation
-                </a>
+                  More about me
+                </Link>
               </Magnetic>
             </div>
           </div>
 
           {/* Orbit */}
-          <div className="hero-side lg:col-span-5 flex lg:justify-end">
+          <div className="lg:col-span-5 flex lg:justify-end">
             <div className="relative h-40 w-40 lg:h-48 lg:w-48">
               <svg
                 className="hero-orbit absolute inset-0"
@@ -244,12 +209,12 @@ export default function Hero() {
                   stroke="var(--border)"
                   strokeWidth="1"
                 />
-                <text fill="var(--muted-foreground)" fontSize="9" letterSpacing="3">
-                  <textPath
-                    href="#orbitPath"
-                    startOffset="0"
-                    className="font-mono uppercase"
-                  >
+                <text
+                  fill="var(--muted-foreground)"
+                  fontSize="9"
+                  letterSpacing="3"
+                >
+                  <textPath href="#orbitPath" startOffset="0" className="font-mono uppercase">
                     FULL-STACK · INTERFACE ENGINEER · MOTION SYSTEMS ·
                   </textPath>
                 </text>
@@ -275,12 +240,12 @@ export default function Hero() {
           ))}
         </div>
 
-        <div className="mt-10 flex items-center justify-between">
-          <span className="hero-meta font-mono text-[11px] uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+        <div className="hero-meta mt-10 flex items-center justify-between">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground flex items-center gap-2">
             <ArrowDown className="h-3 w-3 animate-bounce" />
             Scroll to explore
           </span>
-          <span className="hero-meta font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+          <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
             00 / Index
           </span>
         </div>
@@ -307,12 +272,11 @@ function StatCard({
         v: value,
         duration: 2,
         ease: "power2.out",
-        delay: 1.4,
+        delay: 1.2,
         onUpdate: () => {
           const el = ref.current?.querySelector(".stat-num");
           if (el) {
-            el.textContent =
-              Math.floor(counter.v).toLocaleString() + suffix;
+            el.textContent = Math.floor(counter.v).toLocaleString() + suffix;
           }
         },
       });

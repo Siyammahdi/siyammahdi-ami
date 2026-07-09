@@ -1,20 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS, PROFILE } from "@/lib/data/portfolio";
 import Magnetic from "./magnetic";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [time, setTime] = useState("");
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -23,7 +23,7 @@ export default function Navbar() {
 
     const updateTime = () => {
       const t = new Date().toLocaleTimeString("en-US", {
-        timeZone: "Asia/Kolkata",
+        timeZone: PROFILE.timezone,
         hour12: false,
         hour: "2-digit",
         minute: "2-digit",
@@ -44,20 +44,17 @@ export default function Navbar() {
       gsap.from(".nav-line-item", {
         y: -20,
         opacity: 0,
-        stagger: 0.08,
-        duration: 0.8,
+        stagger: 0.07,
+        duration: 0.7,
         ease: "power3.out",
-        delay: 2.2,
+        delay: 0.6,
       });
     },
     { scope: navRef }
   );
 
-  const handleNav = (href: string) => {
-    setOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
     <>
@@ -66,19 +63,15 @@ export default function Navbar() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? "py-3 backdrop-blur-xl bg-ink/70 border-b border-border/60"
-            : "py-6 bg-transparent"
+            : "py-5 bg-transparent"
         }`}
       >
         <div className="mx-auto max-w-[1600px] px-6 lg:px-10 flex items-center justify-between">
           {/* Logo */}
           <Magnetic strength={0.4} className="nav-line-item">
-            <button
-              onClick={() => handleNav("#hero")}
-              className="group flex items-center gap-3"
-              aria-label="Go to top"
-            >
-              <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-lime text-lime font-mono text-xs">
-                A
+            <Link href="/" className="group flex items-center gap-3" aria-label="Home">
+              <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-lime text-lime font-mono text-xs font-bold">
+                {PROFILE.initials}
                 <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-lime animate-pulse" />
               </span>
               <span className="hidden sm:flex flex-col leading-none">
@@ -89,28 +82,36 @@ export default function Navbar() {
                   {PROFILE.role}
                 </span>
               </span>
-            </button>
+            </Link>
           </Magnetic>
 
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-1">
-            {NAV_LINKS.map((link) => (
-              <Magnetic
-                key={link.href}
-                strength={0.25}
-                className="nav-line-item"
-              >
-                <button
-                  onClick={() => handleNav(link.href)}
-                  className="group relative px-4 py-2 flex items-center gap-2 text-sm text-muted-foreground hover:text-bone transition-colors"
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Magnetic
+                  key={link.href}
+                  strength={0.25}
+                  className="nav-line-item"
                 >
-                  <span className="font-mono text-[10px] text-lime/70">
-                    {link.num}
-                  </span>
-                  <span className="hover-reveal">{link.label}</span>
-                </button>
-              </Magnetic>
-            ))}
+                  <Link
+                    href={link.href}
+                    className={`group relative px-4 py-2 flex items-center gap-2 text-sm transition-colors ${
+                      active ? "text-lime" : "text-muted-foreground hover:text-bone"
+                    }`}
+                  >
+                    <span className="font-mono text-[10px] text-lime/70">
+                      {link.num}
+                    </span>
+                    <span className="hover-reveal">{link.label}</span>
+                    {active && (
+                      <span className="absolute -bottom-0.5 left-4 right-4 h-px bg-lime" />
+                    )}
+                  </Link>
+                </Magnetic>
+              );
+            })}
           </nav>
 
           {/* Right cluster */}
@@ -121,13 +122,13 @@ export default function Navbar() {
             </div>
 
             <Magnetic strength={0.3} className="nav-line-item hidden md:block">
-              <a
-                href={`mailto:${PROFILE.email}`}
+              <Link
+                href="/contact"
                 className="group inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm hover:border-lime/60 hover:text-lime transition-colors"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-lime" />
                 Available
-              </a>
+              </Link>
             </Magnetic>
 
             <button
@@ -158,32 +159,39 @@ export default function Navbar() {
         >
           <div className="flex items-center justify-between mb-12">
             <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-              Index
+              Menu
             </span>
             <button onClick={() => setOpen(false)} aria-label="Close menu">
               <X className="h-5 w-5" />
             </button>
           </div>
           <nav className="flex flex-col gap-1">
-            {NAV_LINKS.map((link, i) => (
-              <button
-                key={link.href}
-                onClick={() => handleNav(link.href)}
-                className="group flex items-baseline gap-4 py-4 border-b border-border text-left"
-                style={{ transitionDelay: `${i * 40}ms` }}
-              >
-                <span className="font-mono text-[10px] text-lime/70">
-                  {link.num}
-                </span>
-                <span className="font-display text-3xl text-bone group-hover:text-lime transition-colors">
-                  {link.label}
-                </span>
-              </button>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="group flex items-baseline gap-4 py-4 border-b border-border"
+                >
+                  <span className="font-mono text-[10px] text-lime/70">
+                    {link.num}
+                  </span>
+                  <span
+                    className={`font-display text-3xl transition-colors ${
+                      active ? "text-lime" : "text-bone group-hover:text-lime"
+                    }`}
+                  >
+                    {link.label}
+                  </span>
+                </Link>
+              );
+            })}
           </nav>
-          <div className="mt-10 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+          <div className="mt-10 font-mono text-[11px] uppercase tracking-widest text-muted-foreground space-y-1">
             <p>{PROFILE.location}</p>
-            <p className="mt-1 text-lime">{PROFILE.email}</p>
+            <p className="text-lime">{PROFILE.email}</p>
           </div>
         </div>
       </div>
