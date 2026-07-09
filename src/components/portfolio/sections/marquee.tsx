@@ -37,7 +37,7 @@ export default function Marquee({
           key={`${item}-${i}`}
           className="font-display text-3xl lg:text-5xl text-bone/80 italic pr-8 flex items-center"
         >
-          <span className="text-lime not-italic font-mono text-base mx-6">✦</span>
+          <span className="text-emerald not-italic font-mono text-base mx-6">✦</span>
           {item}
         </span>
       ))}

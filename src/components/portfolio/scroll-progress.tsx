@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Slim top-of-viewport scroll progress bar in lime.
+ * Slim top-of-viewport scroll progress bar in emerald.
  * Reads from window scroll because Lenis drives native scroll.
  */
 export default function ScrollProgress() {
@@ -35,7 +35,7 @@ export default function ScrollProgress() {
     <div className="fixed top-0 left-0 right-0 h-[2px] z-[55] pointer-events-none">
       <div
         ref={barRef}
-        className="h-full bg-lime/80"
+        className="h-full bg-emerald/80"
         style={{ width: "0%" }}
       />
     </div>

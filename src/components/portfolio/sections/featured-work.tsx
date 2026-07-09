@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/lib/data/portfolio";
 import Magnetic from "../magnetic";
+import RevealImage from "../reveal-image";
 import SectionHeader from "../section-header";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -17,8 +18,8 @@ export default function FeaturedWork() {
 
   useGSAP(
     () => {
-      gsap.from(".featured-row", {
-        y: 50,
+      gsap.from(".featured-card", {
+        y: 60,
         opacity: 0,
         duration: 0.8,
         stagger: 0.12,
@@ -42,11 +43,11 @@ export default function FeaturedWork() {
           eyebrow="Selected Work"
           heading={
             <>
-              <span className="block overflow-hidden">
+              <span className="split-line">
                 <span className="word inline-block">A small set of</span>
               </span>
-              <span className="block overflow-hidden">
-                <span className="word inline-block italic text-lime">
+              <span className="split-line">
+                <span className="word inline-block italic text-emerald">
                   shipped
                 </span>{" "}
                 <span className="word inline-block">products.</span>
@@ -61,40 +62,63 @@ export default function FeaturedWork() {
           }
         />
 
-        <div className="featured-list">
-          {featured.map((p, i) => (
+        <div className="featured-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featured.map((p) => (
             <Link
               key={p.id}
               href={`/work/${p.slug}`}
-              className="featured-row group block border-t border-border py-8 lg:py-10 hover:bg-card/40 transition-colors -mx-6 lg:-mx-10 px-6 lg:px-10"
+              className="featured-card group relative flex flex-col border border-border bg-card overflow-hidden hover:border-emerald/40 transition-colors duration-500"
             >
-              <div className="mx-auto max-w-[1600px] grid grid-cols-12 gap-4 lg:gap-8 items-baseline">
-                {/* Index */}
-                <div className="col-span-2 lg:col-span-1 font-mono text-sm text-lime">
-                  {p.index}
+              {/* Thumbnail */}
+              <div className="relative aspect-[16/11] overflow-hidden">
+                <RevealImage
+                  src={p.thumbnail}
+                  alt={p.name}
+                  width={640}
+                  height={440}
+                  direction="up"
+                  className="absolute inset-0"
+                  imageClassName="group-hover:scale-105 transition-transform duration-700"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                {/* Overlay info */}
+                <div className="absolute top-4 left-4 flex items-center gap-2 z-10">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-bone bg-ink/60 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                    {p.index} / {p.category}
+                  </span>
                 </div>
-                {/* Name */}
-                <div className="col-span-10 lg:col-span-5">
-                  <h3 className="font-display text-3xl md:text-4xl lg:text-5xl text-bone group-hover:text-lime transition-colors duration-500">
+                <div className="absolute bottom-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-emerald text-ink">
+                    <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition-transform duration-500" />
+                  </span>
+                </div>
+              </div>
+
+              {/* Body */}
+              <div className="flex flex-col flex-1 p-6">
+                <div className="flex items-baseline justify-between mb-2">
+                  <h3 className="font-display text-2xl text-bone group-hover:text-emerald transition-colors duration-500">
                     {p.name}
                   </h3>
-                  <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                    {p.category} · {p.year}
-                  </p>
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                    {p.year}
+                  </span>
                 </div>
-                {/* Summary */}
-                <div className="col-span-12 lg:col-span-4 lg:px-4">
-                  <p className="text-muted-foreground leading-relaxed text-sm lg:text-base">
-                    {p.summary}
-                  </p>
-                </div>
-                {/* Arrow */}
-                <div className="col-span-12 lg:col-span-2 flex lg:justify-end">
-                  <Magnetic strength={0.5}>
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-border text-bone group-hover:bg-lime group-hover:text-ink group-hover:border-lime transition-all duration-500">
-                      <ArrowUpRight className="h-5 w-5 group-hover:rotate-45 transition-transform duration-500" />
-                    </span>
-                  </Magnetic>
+                <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-4">
+                  {p.summary}
+                </p>
+                {/* Mini metrics */}
+                <div className="flex items-center gap-4 pt-4 border-t border-border">
+                  {p.metrics.slice(0, 2).map((m) => (
+                    <div key={m.k}>
+                      <span className="font-display text-base text-emerald">
+                        {m.v}
+                      </span>
+                      <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground ml-1.5">
+                        {m.k}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </Link>
@@ -105,7 +129,7 @@ export default function FeaturedWork() {
           <Magnetic strength={0.3}>
             <Link
               href="/work"
-              className="group inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm text-bone hover:border-lime/60 hover:text-lime transition-colors"
+              className="group inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm text-bone hover:border-emerald/60 hover:text-emerald transition-colors"
             >
               View all {PROJECTS.length} projects
               <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition-transform duration-500" />

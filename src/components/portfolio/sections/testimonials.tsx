@@ -40,11 +40,11 @@ export default function Testimonials() {
           eyebrow="What people say"
           heading={
             <>
-              <span className="block overflow-hidden">
+              <span className="split-line">
                 <span className="word inline-block">Trusted by</span>
               </span>
-              <span className="block overflow-hidden">
-                <span className="word inline-block italic text-lime">
+              <span className="split-line">
+                <span className="word inline-block italic text-emerald">
                   thoughtful
                 </span>{" "}
                 <span className="word inline-block">teams.</span>
@@ -65,14 +65,14 @@ export default function Testimonials() {
               key={t.name}
               className="testimonial-card bg-ink p-8 lg:p-10 flex flex-col"
             >
-              <span className="font-display text-6xl text-lime/40 leading-none mb-6">
+              <span className="font-display text-6xl text-emerald/40 leading-none mb-6">
                 &ldquo;
               </span>
               <blockquote className="flex-1 text-bone leading-relaxed mb-8">
                 {t.quote}
               </blockquote>
               <figcaption className="flex items-center gap-3 pt-6 border-t border-border">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-card border border-border font-mono text-xs text-lime">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-card border border-border font-mono text-xs text-emerald">
                   {t.name
                     .split(" ")
                     .map((n) => n[0])

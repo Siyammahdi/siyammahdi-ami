@@ -52,7 +52,7 @@ export default function ProjectSidebar({
       <Magnetic strength={0.3}>
         <Link
           href="/work"
-          className="group inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-lime transition-colors"
+          className="group inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-emerald transition-colors"
         >
           <ArrowLeft className="h-4 w-4 group-hover:-translate-x-0.5 transition-transform" />
           Back to all work
@@ -88,7 +88,7 @@ export function NextProjectLink({
           Next project
           <ArrowUpRight className="h-3 w-3" />
         </div>
-        <div className="font-display text-4xl md:text-6xl lg:text-7xl text-bone group-hover:text-lime transition-colors duration-500">
+        <div className="font-display text-4xl md:text-6xl lg:text-7xl text-bone group-hover:text-emerald transition-colors duration-500">
           {next.name}
         </div>
       </Link>

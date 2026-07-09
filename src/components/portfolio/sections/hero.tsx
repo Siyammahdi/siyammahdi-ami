@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/lib/data/portfolio";
 import Magnetic from "../magnetic";
+import RevealImage from "../reveal-image";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -16,7 +17,7 @@ export default function Hero() {
 
   useGSAP(
     () => {
-      const tl = gsap.timeline({ delay: 0.2 });
+      const tl = gsap.timeline({ delay: 0.4 });
 
       tl.from(".hero-eyebrow", {
         y: 20,
@@ -108,7 +109,7 @@ export default function Hero() {
     >
       {/* Background grid */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.05]"
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
             "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
@@ -117,7 +118,7 @@ export default function Hero() {
       />
 
       {/* Glows */}
-      <div className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full bg-lime/8 blur-[120px]" />
+      <div className="pointer-events-none absolute -top-32 right-0 h-[420px] w-[420px] rounded-full bg-emerald/8 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 left-1/4 h-[320px] w-[320px] rounded-full bg-amber/8 blur-[120px]" />
 
       <div className="hero-content relative mx-auto max-w-[1600px] w-full">
@@ -134,21 +135,48 @@ export default function Hero() {
           </span>
         </div>
 
-        {/* Headline */}
-        <h1 className="font-display text-[14vw] sm:text-[12vw] lg:text-[9.5vw] leading-[0.9] tracking-[-0.03em] text-bone">
-          <span className="hero-line block overflow-hidden">
-            <span className="word inline-block mr-[0.18em]">{PROFILE.firstName}</span>
-            <span className="word inline-block italic text-lime">{PROFILE.lastName}</span>
-          </span>
-          <span className="hero-line block overflow-hidden">
-            <span className="word inline-block">builds</span>{" "}
-            <span className="word inline-block">fast,</span>
-          </span>
-          <span className="hero-line block overflow-hidden">
-            <span className="word inline-block">considered</span>{" "}
-            <span className="word inline-block italic text-amber">software.</span>
-          </span>
-        </h1>
+        {/* Headline + Image grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-8">
+            <h1 className="font-display text-[14vw] sm:text-[12vw] lg:text-[8.5vw] leading-[0.9] tracking-[-0.03em] text-bone">
+              <span className="hero-line split-line">
+                <span className="word inline-block mr-[0.18em]">{PROFILE.firstName}</span>
+                <span className="word inline-block italic text-emerald">{PROFILE.lastName}</span>
+              </span>
+              <span className="hero-line split-line">
+                <span className="word inline-block">builds</span>{" "}
+                <span className="word inline-block">fast,</span>
+              </span>
+              <span className="hero-line split-line">
+                <span className="word inline-block">considered</span>{" "}
+                <span className="word inline-block italic text-amber">software.</span>
+              </span>
+            </h1>
+          </div>
+
+          {/* Hero image */}
+          <div className="hero-cta lg:col-span-4 relative">
+            <RevealImage
+              src="/images/misc/workspace.jpg"
+              alt="Developer workspace — where the work happens"
+              width={600}
+              height={750}
+              direction="up"
+              delay={0.8}
+              className="aspect-[4/5] rounded-2xl border border-border"
+              sizes="(max-width: 1024px) 100vw, 33vw"
+              priority
+            />
+            <div className="absolute -bottom-4 -left-4 blur-card rounded-xl px-4 py-3 z-10">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                Currently
+              </div>
+              <div className="font-display text-sm text-emerald">
+                Building @ Verse Studio
+              </div>
+            </div>
+          </div>
+        </div>
 
         {/* Sub-row */}
         <div className="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
@@ -160,10 +188,10 @@ export default function Hero() {
               <Magnetic strength={0.4}>
                 <Link
                   href="/work"
-                  className="group inline-flex items-center gap-3 rounded-full bg-lime text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors"
+                  className="group inline-flex items-center gap-3 rounded-full bg-emerald text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors"
                 >
                   See selected work
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-lime group-hover:rotate-45 transition-transform duration-500">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-emerald group-hover:rotate-45 transition-transform duration-500">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>
@@ -171,7 +199,7 @@ export default function Hero() {
               <Magnetic strength={0.3}>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm text-bone hover:border-lime/60 hover:text-lime transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm text-bone hover:border-emerald/60 hover:text-emerald transition-colors"
                 >
                   More about me
                 </Link>
@@ -220,7 +248,7 @@ export default function Hero() {
                 </text>
               </svg>
               <div className="absolute inset-0 flex items-center justify-center">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-lime text-center leading-tight">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-emerald text-center leading-tight">
                   Open
                   <br />
                   to work
@@ -272,7 +300,7 @@ function StatCard({
         v: value,
         duration: 2,
         ease: "power2.out",
-        delay: 1.2,
+        delay: 1.4,
         onUpdate: () => {
           const el = ref.current?.querySelector(".stat-num");
           if (el) {

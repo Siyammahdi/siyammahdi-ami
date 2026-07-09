@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/lib/data/portfolio";
 import AnimatedHeading from "@/components/portfolio/animated-heading";
 import WorkList from "@/components/portfolio/sections/work-list";
+import TabbedProjects from "@/components/portfolio/sections/tabbed-projects";
 import Magnetic from "@/components/portfolio/magnetic";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export default function WorkPage() {
         <div className="mx-auto max-w-[1600px] w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end">
             <div className="lg:col-span-8">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-lime">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-emerald">
                 [ 02 ] Selected Work
               </span>
               <AnimatedHeading
@@ -28,11 +29,11 @@ export default function WorkPage() {
                 onMount
                 className="mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-bone"
               >
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">A small set of</span>
                 </span>
-                <span className="block overflow-hidden">
-                  <span className="word inline-block italic text-lime">
+                <span className="split-line">
+                  <span className="word inline-block italic text-emerald">
                     shipped
                   </span>{" "}
                   <span className="word inline-block">products.</span>
@@ -57,7 +58,7 @@ export default function WorkPage() {
                 </div>
                 <div className="h-10 w-px bg-border" />
                 <div>
-                  <div className="font-display text-3xl text-bone">7+</div>
+                  <div className="font-display text-3xl text-emerald">7+</div>
                   <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
                     Years
                   </div>
@@ -68,12 +69,23 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* List */}
+      {/* Featured list (existing) */}
       <section className="px-6 lg:px-10 pb-20 lg:pb-28">
         <div className="mx-auto max-w-[1600px] w-full">
+          <div className="flex items-baseline justify-between mb-6">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+              [ 02.1 ] Featured projects
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+              {PROJECTS.length} case studies
+            </span>
+          </div>
           <WorkList />
         </div>
       </section>
+
+      {/* Tabbed projects section (new) */}
+      <TabbedProjects />
 
       {/* CTA */}
       <section className="px-6 lg:px-10 py-20 lg:py-28 border-t border-border">
@@ -89,10 +101,10 @@ export default function WorkPage() {
           <Magnetic strength={0.4}>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-3 rounded-full bg-lime text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors whitespace-nowrap"
+              className="group inline-flex items-center gap-3 rounded-full bg-emerald text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors whitespace-nowrap"
             >
               Request full deck
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-lime group-hover:rotate-45 transition-transform duration-500">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-emerald group-hover:rotate-45 transition-transform duration-500">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
             </Link>

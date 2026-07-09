@@ -8,6 +8,7 @@ import ScrollProgress from "@/components/portfolio/scroll-progress";
 import Navbar from "@/components/portfolio/navbar";
 import Footer from "@/components/portfolio/footer";
 import PageTransition from "@/components/portfolio/page-transition";
+import LoaderProvider from "@/components/portfolio/loader-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -68,11 +69,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased bg-background text-foreground grain`}
+        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased bg-background text-foreground`}
       >
         <SmoothScroll>
           <CustomCursor />
           <ScrollProgress />
+          <LoaderProvider />
           <PageTransition />
           <div className="relative z-10 min-h-screen flex flex-col">
             <Navbar />

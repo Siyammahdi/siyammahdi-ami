@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/lib/data/portfolio";
 import AnimatedHeading from "@/components/portfolio/animated-heading";
-import ProjectVisual from "@/components/portfolio/sections/project-visual";
+import RevealImage from "@/components/portfolio/reveal-image";
 import ProjectSidebar, {
   NextProjectLink,
 } from "@/components/portfolio/sections/project-sidebar";
@@ -40,11 +40,11 @@ export default async function ProjectDetailPage({ params }: Props) {
       <section className="px-6 lg:px-10 pt-36 lg:pt-44 pb-12 lg:pb-16">
         <div className="mx-auto max-w-[1600px] w-full">
           <div className="flex items-center gap-3 mb-8 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-            <Link href="/work" className="hover:text-lime transition-colors">
+            <Link href="/work" className="hover:text-emerald transition-colors">
               Work
             </Link>
             <span>/</span>
-            <span className="text-lime">{project.index}</span>
+            <span className="text-emerald">{project.index}</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
@@ -57,13 +57,13 @@ export default async function ProjectDetailPage({ params }: Props) {
                 onMount
                 className="font-display text-5xl md:text-7xl lg:text-9xl leading-[0.92] tracking-tight text-bone"
               >
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">
                     {project.name.split(" ")[0]}
                   </span>
                 </span>
-                <span className="block overflow-hidden">
-                  <span className="word inline-block italic text-lime">
+                <span className="split-line">
+                  <span className="word inline-block italic text-emerald">
                     {project.name.split(" ").slice(1).join(" ")}
                   </span>
                 </span>
@@ -78,12 +78,18 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Visual */}
+      {/* Hero image */}
       <section className="px-6 lg:px-10 mb-16 lg:mb-24">
         <div className="mx-auto max-w-[1600px] w-full">
-          <ProjectVisual
-            project={project}
+          <RevealImage
+            src={project.heroImage}
+            alt={`${project.name} — main visual`}
+            width={1600}
+            height={900}
+            direction="up"
             className="aspect-[16/9] w-full rounded-3xl border border-border"
+            sizes="(max-width: 1024px) 100vw, 100vw"
+            priority
           />
         </div>
       </section>
@@ -100,7 +106,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           <div className="lg:col-span-9 space-y-16 lg:space-y-24">
             {/* Description */}
             <div>
-              <h2 className="font-mono text-[11px] uppercase tracking-widest text-lime mb-4">
+              <h2 className="font-mono text-[11px] uppercase tracking-widest text-emerald mb-4">
                 Overview
               </h2>
               <p className="font-display text-2xl md:text-3xl lg:text-4xl text-bone leading-snug">
@@ -110,27 +116,93 @@ export default async function ProjectDetailPage({ params }: Props) {
 
             {/* Challenge / Solution */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-              <div>
-                <h3 className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-4">
-                  Challenge
-                </h3>
+              <div className="border border-border rounded-2xl p-8 bg-card/40">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber/20 text-amber font-mono text-xs">
+                    !
+                  </span>
+                  <h3 className="font-mono text-[11px] uppercase tracking-widest text-amber">
+                    Challenge
+                  </h3>
+                </div>
                 <p className="text-bone/85 leading-relaxed">
                   {project.challenge}
                 </p>
               </div>
-              <div>
-                <h3 className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-4">
-                  Solution
-                </h3>
+              <div className="border border-border rounded-2xl p-8 bg-card/40">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald/20 text-emerald font-mono text-xs">
+                    →
+                  </span>
+                  <h3 className="font-mono text-[11px] uppercase tracking-widest text-emerald">
+                    Solution
+                  </h3>
+                </div>
                 <p className="text-bone/85 leading-relaxed">
                   {project.solution}
                 </p>
               </div>
             </div>
 
+            {/* Gallery — 3 images with creative layout */}
+            <div>
+              <h3 className="font-mono text-[11px] uppercase tracking-widest text-emerald mb-6">
+                Process & Screens
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* First image — larger */}
+                <div className="md:row-span-2">
+                  <RevealImage
+                    src={project.galleryImages[0].src}
+                    alt={project.galleryImages[0].caption}
+                    width={800}
+                    height={1000}
+                    direction="up"
+                    className="aspect-[4/5] w-full rounded-2xl border border-border"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                  <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                    {project.galleryImages[0].caption}
+                  </p>
+                </div>
+                {/* Second image */}
+                <div>
+                  <RevealImage
+                    src={project.galleryImages[1].src}
+                    alt={project.galleryImages[1].caption}
+                    width={800}
+                    height={500}
+                    direction="left"
+                    delay={0.1}
+                    className="aspect-[16/10] w-full rounded-2xl border border-border"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                  <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                    {project.galleryImages[1].caption}
+                  </p>
+                </div>
+                {/* Third image */}
+                <div>
+                  <RevealImage
+                    src={project.galleryImages[2].src}
+                    alt={project.galleryImages[2].caption}
+                    width={800}
+                    height={500}
+                    direction="right"
+                    delay={0.2}
+                    className="aspect-[16/10] w-full rounded-2xl border border-border"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                  <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                    {project.galleryImages[2].caption}
+                  </p>
+                </div>
+              </div>
+            </div>
+
             {/* Impact */}
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-widest text-lime mb-6">
+              <h3 className="font-mono text-[11px] uppercase tracking-widest text-emerald mb-6">
                 Impact
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border border border-border rounded-2xl overflow-hidden">
@@ -139,7 +211,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                     key={i}
                     className="bg-ink p-6 lg:p-8 flex items-start gap-4"
                   >
-                    <span className="font-display text-3xl text-lime/30 leading-none">
+                    <span className="font-display text-3xl text-emerald/30 leading-none">
                       0{i + 1}
                     </span>
                     <p className="text-bone/90 leading-relaxed">{item}</p>
@@ -156,32 +228,12 @@ export default async function ProjectDetailPage({ params }: Props) {
               <div className="grid grid-cols-3 gap-px bg-border border border-border rounded-2xl overflow-hidden">
                 {project.metrics.map((m) => (
                   <div key={m.k} className="bg-ink p-6 lg:p-10 text-center">
-                    <div className="font-display text-4xl lg:text-6xl text-lime tabular-nums">
+                    <div className="font-display text-4xl lg:text-6xl text-emerald tabular-nums">
                       {m.v}
                     </div>
                     <div className="mt-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
                       {m.k}
                     </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Gallery placeholders */}
-            <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-6">
-                Process
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {project.gallery.map((g, i) => (
-                  <div
-                    key={i}
-                    className="aspect-[4/5] rounded-2xl border border-border bg-card p-6 flex flex-col justify-between"
-                  >
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-lime">
-                      0{i + 1}
-                    </span>
-                    <span className="font-display text-2xl text-bone">{g}</span>
                   </div>
                 ))}
               </div>
@@ -200,10 +252,10 @@ export default async function ProjectDetailPage({ params }: Props) {
               <Magnetic strength={0.4}>
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-3 rounded-full bg-lime text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors whitespace-nowrap"
+                  className="group inline-flex items-center gap-3 rounded-full bg-emerald text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors whitespace-nowrap"
                 >
                   Start a conversation
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-lime group-hover:rotate-45 transition-transform duration-500">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-emerald group-hover:rotate-45 transition-transform duration-500">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>

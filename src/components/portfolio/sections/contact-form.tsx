@@ -93,7 +93,7 @@ export default function ContactForm() {
               onClick={() => setForm({ ...form, project: opt })}
               className={`rounded-full px-4 py-2 text-sm border transition-colors ${
                 form.project === opt
-                  ? "border-lime bg-lime text-ink"
+                  ? "border-emerald bg-emerald text-ink"
                   : "border-border text-muted-foreground hover:text-bone hover:border-bone/30"
               }`}
             >
@@ -113,7 +113,7 @@ export default function ContactForm() {
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           placeholder="A few sentences on scope, timeline, and what success looks like…"
-          className="w-full resize-none rounded-2xl bg-ink/60 border border-border px-5 py-4 text-bone placeholder:text-muted-foreground/60 focus:outline-none focus:border-lime/60 transition-colors"
+          className="w-full resize-none rounded-2xl bg-ink/60 border border-border px-5 py-4 text-bone placeholder:text-muted-foreground/60 focus:outline-none focus:border-emerald/60 transition-colors"
         />
       </div>
 
@@ -125,19 +125,19 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={sent}
-            className="group inline-flex items-center gap-3 rounded-full bg-lime text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors disabled:opacity-80"
+            className="group inline-flex items-center gap-3 rounded-full bg-emerald text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors disabled:opacity-80"
           >
             {sent ? (
               <>
                 Message sent
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-lime">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-emerald">
                   <Check className="h-4 w-4" />
                 </span>
               </>
             ) : (
               <>
                 Send message
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-lime group-hover:rotate-45 transition-transform duration-500">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-emerald group-hover:rotate-45 transition-transform duration-500">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </>
@@ -175,7 +175,7 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-2xl bg-ink/60 border border-border px-5 py-3.5 text-bone placeholder:text-muted-foreground/60 focus:outline-none focus:border-lime/60 transition-colors"
+        className="w-full rounded-2xl bg-ink/60 border border-border px-5 py-3.5 text-bone placeholder:text-muted-foreground/60 focus:outline-none focus:border-emerald/60 transition-colors"
       />
     </div>
   );

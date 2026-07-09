@@ -109,11 +109,19 @@ export const PROJECTS = [
     index: "01",
     name: "Halcyon Analytics",
     category: "SaaS Platform",
+    categoryGroup: "saas",
     year: "2025",
     role: "Lead Engineer",
     duration: "Jan 2024 — Present",
     client: "Halcyon (full-time)",
-    accent: "#d4ff3f",
+    accent: "#10b981",
+    thumbnail: "/images/projects/halcyon-thumb.jpg",
+    heroImage: "/images/projects/halcyon-1.jpg",
+    galleryImages: [
+      { src: "/images/projects/halcyon-1.jpg", caption: "Real-time dashboard at 94ms p95" },
+      { src: "/images/projects/halcyon-2.jpg", caption: "Streaming ingestion architecture" },
+      { src: "/images/misc/ui-design.jpg", caption: "Design system & component library" },
+    ],
     summary:
       "A real-time analytics platform processing 2.4B events/day with sub-100ms dashboard renders.",
     description:
@@ -142,11 +150,19 @@ export const PROJECTS = [
     index: "02",
     name: "Atlas Commerce",
     category: "Headless E-commerce",
+    categoryGroup: "commerce",
     year: "2024",
     role: "Full-stack & Motion",
     duration: "Aug 2023 — Mar 2024",
     client: "Atlas Apparel (contract)",
-    accent: "#e8945a",
+    accent: "#f0a868",
+    thumbnail: "/images/projects/atlas-thumb.jpg",
+    heroImage: "/images/projects/atlas-1.jpg",
+    galleryImages: [
+      { src: "/images/projects/atlas-1.jpg", caption: "Edge-rendered storefront" },
+      { src: "/images/projects/atlas-2.jpg", caption: "Editorial product page" },
+      { src: "/images/projects/atlas-thumb.jpg", caption: "Mobile commerce experience" },
+    ],
     summary:
       "A headless storefront for a luxury apparel brand. Edge-rendered, editorial motion, +41% time-on-site.",
     description:
@@ -175,11 +191,19 @@ export const PROJECTS = [
     index: "03",
     name: "Verse Studio",
     category: "Creative Tool",
+    categoryGroup: "creative",
     year: "2024",
     role: "Founding Engineer",
     duration: "Mar 2024 — Present",
     client: "Verse Studio (founding)",
-    accent: "#d4ff3f",
+    accent: "#10b981",
+    thumbnail: "/images/projects/verse-thumb.jpg",
+    heroImage: "/images/projects/verse-thumb.jpg",
+    galleryImages: [
+      { src: "/images/projects/verse-thumb.jpg", caption: "Collaborative motion canvas" },
+      { src: "/images/projects/verse-1.jpg", caption: "Timeline & keyframe editor" },
+      { src: "/images/misc/ui-components.png", caption: "Component design system" },
+    ],
     summary:
       "A browser-based motion design tool with a real-time collaborative canvas.",
     description:
@@ -208,11 +232,19 @@ export const PROJECTS = [
     index: "04",
     name: "Loom OS",
     category: "Internal Platform",
+    categoryGroup: "platform",
     year: "2023",
     role: "Tech Lead",
     duration: "Jan 2022 — Dec 2023",
     client: "Northwind Labs (full-time)",
-    accent: "#e8945a",
+    accent: "#f0a868",
+    thumbnail: "/images/projects/loom-thumb.jpg",
+    heroImage: "/images/projects/loom-1.jpg",
+    galleryImages: [
+      { src: "/images/projects/loom-1.jpg", caption: "Unified deploy dashboard" },
+      { src: "/images/projects/loom-2.jpg", caption: "Observability & tracing" },
+      { src: "/images/projects/loom-thumb.jpg", caption: "Feature flag management" },
+    ],
     summary:
       "An internal developer platform that cut deploy times from 22 to 4 minutes across 14 teams.",
     description:
@@ -235,6 +267,14 @@ export const PROJECTS = [
     ],
     gallery: ["Unified deploy surface", "Feature flag service", "Observability dashboard"],
   },
+];
+
+export const PROJECT_CATEGORIES = [
+  { id: "all", label: "All Work" },
+  { id: "saas", label: "SaaS" },
+  { id: "commerce", label: "Commerce" },
+  { id: "creative", label: "Creative Tools" },
+  { id: "platform", label: "Platforms" },
 ];
 
 export const EXPERIENCE = [

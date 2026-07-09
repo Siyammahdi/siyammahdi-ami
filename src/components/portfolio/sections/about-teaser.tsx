@@ -61,21 +61,21 @@ export default function AboutTeaser() {
       <div className="mx-auto max-w-[1600px] w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-20">
           <div className="lg:col-span-7">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-lime">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-emerald">
               [ 01 ] About
             </span>
             <AnimatedHeading
               as="h2"
               className="mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-bone"
             >
-              <span className="block overflow-hidden">
+              <span className="split-line">
                 <span className="word inline-block">An engineer</span>
               </span>
-              <span className="block overflow-hidden">
+              <span className="split-line">
                 <span className="word inline-block">who treats the</span>
               </span>
-              <span className="block overflow-hidden">
-                <span className="word inline-block italic text-lime">
+              <span className="split-line">
+                <span className="word inline-block italic text-emerald">
                   interface
                 </span>{" "}
                 <span className="word inline-block">as a craft.</span>
@@ -95,7 +95,7 @@ export default function AboutTeaser() {
                 <Magnetic strength={0.3}>
                   <Link
                     href="/about"
-                    className="group inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm text-bone hover:border-lime/60 hover:text-lime transition-colors"
+                    className="group inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm text-bone hover:border-emerald/60 hover:text-emerald transition-colors"
                   >
                     Full story
                     <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition-transform duration-500" />
@@ -113,10 +113,10 @@ export default function AboutTeaser() {
               key={p.num}
               className="about-card group bg-ink p-8 hover:bg-card transition-colors duration-500"
             >
-              <span className="font-mono text-[11px] uppercase tracking-widest text-lime">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-emerald">
                 {p.num}
               </span>
-              <h3 className="mt-4 font-display text-2xl text-bone mb-3 group-hover:text-lime transition-colors">
+              <h3 className="mt-4 font-display text-2xl text-bone mb-3 group-hover:text-emerald transition-colors">
                 {p.title}
               </h3>
               <p className="text-muted-foreground leading-relaxed text-sm">
@@ -142,7 +142,7 @@ export default function AboutTeaser() {
             {ABOUT.stack.map((s) => (
               <span
                 key={s}
-                className="about-pill rounded-full border border-border px-4 py-2 text-sm text-bone hover:border-lime/60 hover:text-lime transition-colors"
+                className="about-pill rounded-full border border-border px-4 py-2 text-sm text-bone hover:border-emerald/60 hover:text-emerald transition-colors"
               >
                 {s}
               </span>

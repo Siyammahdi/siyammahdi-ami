@@ -85,13 +85,13 @@ export default function PageTransition() {
     >
       <div
         ref={stripeRef}
-        className="absolute top-0 left-0 right-0 h-1 bg-lime"
+        className="absolute top-0 left-0 right-0 h-1 bg-emerald"
       />
       <div
         ref={labelRef}
         className="font-display text-6xl md:text-8xl text-bone italic"
       >
-        <span className="text-lime not-italic font-mono text-base align-top mr-3">
+        <span className="text-emerald not-italic font-mono text-base align-top mr-3">
           ●
         </span>
         Aarav Mehta

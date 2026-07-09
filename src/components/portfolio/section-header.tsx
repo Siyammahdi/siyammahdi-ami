@@ -27,7 +27,7 @@ export default function SectionHeader({
   return (
     <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-16 lg:mb-24 ${className}`}>
       <div className="lg:col-span-8">
-        <span className="font-mono text-[11px] uppercase tracking-widest text-lime">
+        <span className="font-mono text-[11px] uppercase tracking-widest text-emerald">
           [ {num} ] {eyebrow}
         </span>
         <AnimatedHeading className="mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-bone">

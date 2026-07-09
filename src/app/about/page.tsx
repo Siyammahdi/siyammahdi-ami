@@ -22,7 +22,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1600px] w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="lg:col-span-8">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-lime">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-emerald">
                 [ 01 ] About
               </span>
               <AnimatedHeading
@@ -30,14 +30,14 @@ export default function AboutPage() {
                 onMount
                 className="mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-bone"
               >
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">An engineer</span>
                 </span>
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">who treats the</span>
                 </span>
-                <span className="block overflow-hidden">
-                  <span className="word inline-block italic text-lime">
+                <span className="split-line">
+                  <span className="word inline-block italic text-emerald">
                     interface
                   </span>{" "}
                   <span className="word inline-block">as a craft.</span>
@@ -54,10 +54,10 @@ export default function AboutPage() {
                   <Magnetic strength={0.4}>
                     <Link
                       href="/contact"
-                      className="group inline-flex items-center gap-3 rounded-full bg-lime text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors"
+                      className="group inline-flex items-center gap-3 rounded-full bg-emerald text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors"
                     >
                       Work with me
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-lime group-hover:rotate-45 transition-transform duration-500">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-emerald group-hover:rotate-45 transition-transform duration-500">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </Link>
@@ -99,11 +99,11 @@ export default function AboutPage() {
             eyebrow="The long version"
             heading={
               <>
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">Where I've</span>
                 </span>
-                <span className="block overflow-hidden">
-                  <span className="word inline-block italic text-lime">
+                <span className="split-line">
+                  <span className="word inline-block italic text-emerald">
                     been
                   </span>{" "}
                   <span className="word inline-block">— and why.</span>
@@ -134,12 +134,12 @@ export default function AboutPage() {
             eyebrow="Operating principles"
             heading={
               <>
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">Three things</span>
                 </span>
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">I won't</span>{" "}
-                  <span className="word inline-block italic text-lime">
+                  <span className="word inline-block italic text-emerald">
                     compromise on.
                   </span>
                 </span>
@@ -158,7 +158,7 @@ export default function AboutPage() {
                 key={p.num}
                 className="bg-ink p-8 lg:p-10 hover:bg-card transition-colors duration-500"
               >
-                <span className="font-display text-7xl text-lime/20 leading-none block mb-6">
+                <span className="font-display text-7xl text-emerald/20 leading-none block mb-6">
                   {p.num}
                 </span>
                 <h3 className="font-display text-2xl lg:text-3xl text-bone mb-4">
@@ -181,11 +181,11 @@ export default function AboutPage() {
             eyebrow="Tools of the trade"
             heading={
               <>
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">The stack I</span>
                 </span>
-                <span className="block overflow-hidden">
-                  <span className="word inline-block italic text-lime">
+                <span className="split-line">
+                  <span className="word inline-block italic text-emerald">
                     reach for.
                   </span>
                 </span>
@@ -196,7 +196,7 @@ export default function AboutPage() {
             {ABOUT.stack.map((s) => (
               <span
                 key={s}
-                className="rounded-full border border-border px-5 py-2.5 text-base text-bone hover:border-lime/60 hover:text-lime transition-colors"
+                className="rounded-full border border-border px-5 py-2.5 text-base text-bone hover:border-emerald/60 hover:text-emerald transition-colors"
               >
                 {s}
               </span>
@@ -213,15 +213,15 @@ export default function AboutPage() {
             eyebrow="Where I've worked"
             heading={
               <>
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">Seven years,</span>
                 </span>
-                <span className="block overflow-hidden">
-                  <span className="word inline-block italic text-lime">
+                <span className="split-line">
+                  <span className="word inline-block italic text-emerald">
                     four teams,
                   </span>
                 </span>
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">one obsession.</span>
                 </span>
               </>
@@ -239,12 +239,12 @@ export default function AboutPage() {
             eyebrow="How I can help"
             heading={
               <>
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">Four ways</span>
                 </span>
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">to</span>{" "}
-                  <span className="word inline-block italic text-lime">
+                  <span className="word inline-block italic text-emerald">
                     work together.
                   </span>
                 </span>
@@ -272,9 +272,9 @@ export default function AboutPage() {
             as="h2"
             className="font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-bone"
           >
-            <span className="block overflow-hidden">
+            <span className="split-line">
               <span className="word inline-block">See the</span>{" "}
-              <Link href="/work" className="word inline-block italic text-lime hover:underline">
+              <Link href="/work" className="word inline-block italic text-emerald hover:underline">
                 work
               </Link>
               <span className="word inline-block">.</span>

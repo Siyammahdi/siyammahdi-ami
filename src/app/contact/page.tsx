@@ -19,7 +19,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-[1600px] w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end">
             <div className="lg:col-span-8">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-lime">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-emerald">
                 [ 03 ] Contact
               </span>
               <AnimatedHeading
@@ -27,15 +27,15 @@ export default function ContactPage() {
                 onMount
                 className="mt-4 font-display text-5xl md:text-7xl lg:text-9xl leading-[0.92] tracking-tight text-bone"
               >
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">Let's build</span>
                 </span>
-                <span className="block overflow-hidden">
-                  <span className="word inline-block italic text-lime">
+                <span className="split-line">
+                  <span className="word inline-block italic text-emerald">
                     something
                   </span>
                 </span>
-                <span className="block overflow-hidden">
+                <span className="split-line">
                   <span className="word inline-block">worth shipping.</span>
                 </span>
               </AnimatedHeading>
@@ -59,17 +59,17 @@ export default function ContactPage() {
             <Magnetic strength={0.2}>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="group flex items-center justify-between rounded-2xl border border-border p-5 hover:border-lime/60 hover:bg-card/60 transition-colors"
+                className="group flex items-center justify-between rounded-2xl border border-border p-5 hover:border-emerald/60 hover:bg-card/60 transition-colors"
               >
                 <div>
                   <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-1">
                     Email
                   </div>
-                  <div className="text-lg text-bone group-hover:text-lime transition-colors break-all">
+                  <div className="text-lg text-bone group-hover:text-emerald transition-colors break-all">
                     {PROFILE.email}
                   </div>
                 </div>
-                <ArrowUpRight className="h-5 w-5 flex-shrink-0 ml-4 text-muted-foreground group-hover:text-lime group-hover:rotate-45 transition-all duration-500" />
+                <ArrowUpRight className="h-5 w-5 flex-shrink-0 ml-4 text-muted-foreground group-hover:text-emerald group-hover:rotate-45 transition-all duration-500" />
               </a>
             </Magnetic>
 
@@ -79,17 +79,17 @@ export default function ContactPage() {
                   href={s.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between rounded-2xl border border-border p-5 hover:border-lime/60 hover:bg-card/60 transition-colors"
+                  className="group flex items-center justify-between rounded-2xl border border-border p-5 hover:border-emerald/60 hover:bg-card/60 transition-colors"
                 >
                   <div>
                     <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-1">
                       {s.label}
                     </div>
-                    <div className="text-lg text-bone group-hover:text-lime transition-colors">
+                    <div className="text-lg text-bone group-hover:text-emerald transition-colors">
                       {s.handle}
                     </div>
                   </div>
-                  <ArrowUpRight className="h-5 w-5 flex-shrink-0 ml-4 text-muted-foreground group-hover:text-lime group-hover:rotate-45 transition-all duration-500" />
+                  <ArrowUpRight className="h-5 w-5 flex-shrink-0 ml-4 text-muted-foreground group-hover:text-emerald group-hover:rotate-45 transition-all duration-500" />
                 </a>
               </Magnetic>
             ))}
@@ -97,8 +97,8 @@ export default function ContactPage() {
             {/* Availability block */}
             <div className="rounded-2xl border border-dashed border-border p-6 mt-6">
               <div className="flex items-center gap-2 mb-3">
-                <span className="h-2 w-2 rounded-full bg-lime animate-pulse" />
-                <span className="font-mono text-[11px] uppercase tracking-widest text-lime">
+                <span className="h-2 w-2 rounded-full bg-emerald animate-pulse" />
+                <span className="font-mono text-[11px] uppercase tracking-widest text-emerald">
                   Currently available
                 </span>
               </div>

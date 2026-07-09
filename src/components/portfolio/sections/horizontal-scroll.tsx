@@ -1,0 +1,195 @@
+"use client";
+
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ABOUT } from "@/lib/data/portfolio";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+const HORIZONTAL_ITEMS = [
+  {
+    num: "01",
+    title: "Product Engineering",
+    desc: "End-to-end feature work — schema to scroll animation. I take ambiguous specs and ship cohesive, well-tested slices.",
+    tags: ["Next.js", "tRPC", "Prisma", "Edge"],
+  },
+  {
+    num: "02",
+    title: "Design Systems",
+    desc: "Token-driven systems in Tailwind + Radix that scale across teams without bleeding personality out of the product.",
+    tags: ["Tailwind", "Radix UI", "Tokens", "Docs"],
+  },
+  {
+    num: "03",
+    title: "Motion & Interaction",
+    desc: "GSAP / Framer Motion work that respects reduced-motion, performance budgets, and the underlying product story.",
+    tags: ["GSAP", "Lenis", "Framer Motion", "WebGL"],
+  },
+  {
+    num: "04",
+    title: "Performance Audits",
+    desc: "Lighthouse, RUM, and flamegraph-driven audits translated into a prioritised, shipped roadmap — not a 40-page deck.",
+    tags: ["Lighthouse", "RUM", "Flamegraphs", "Vitals"],
+  },
+  {
+    num: "05",
+    title: "Technical Leadership",
+    desc: "Hiring, mentoring, and architecture decisions for small senior teams that need to move fast without breaking trust.",
+    tags: ["Hiring", "Mentoring", "Architecture", "RFCs"],
+  },
+];
+
+export default function HorizontalScroll() {
+  const rootRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      // Headline reveal
+      gsap.from(".hscroll-headline .word", {
+        yPercent: 110,
+        duration: 1,
+        stagger: 0.06,
+        ease: "power4.out",
+        scrollTrigger: {
+          trigger: ".hscroll-headline",
+          start: "top 85%",
+        },
+      });
+
+      // Horizontal scroll on desktop
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        const track = trackRef.current;
+        if (!track) return;
+
+        const totalWidth = track.scrollWidth;
+        const distance = Math.max(0, totalWidth - window.innerWidth);
+
+        const hScroll = gsap.to(track, {
+          x: -distance,
+          ease: "none",
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: "top top",
+            end: () => `+=${distance + 300}`,
+            scrub: 1,
+            pin: true,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const el = document.querySelector(".hscroll-progress");
+              if (el) {
+                el.textContent = String(
+                  Math.floor(self.progress * 100)
+                ).padStart(2, "0");
+              }
+            },
+          },
+        });
+
+        return () => {
+          hScroll.kill();
+        };
+      });
+    },
+    { scope: rootRef }
+  );
+
+  return (
+    <section
+      ref={rootRef}
+      className="relative lg:h-screen lg:overflow-hidden px-6 lg:px-10 py-24 lg:py-0 flex flex-col justify-center border-t border-border"
+    >
+      <div className="mx-auto max-w-[1600px] w-full">
+        {/* Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 lg:mb-16">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-widest text-emerald">
+              [ 03 ] Capabilities
+            </span>
+            <h2 className="hscroll-headline mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-bone">
+              <span className="split-line">
+                <span className="word inline-block">What I</span>{" "}
+                <span className="word inline-block italic text-emerald">
+                  bring
+                </span>
+              </span>
+              <span className="split-line">
+                <span className="word inline-block">to the table.</span>
+              </span>
+            </h2>
+          </div>
+          <div className="hidden lg:flex items-center gap-4">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+              Scroll →
+            </span>
+            <span className="font-mono text-2xl text-emerald tabular-nums">
+              <span className="hscroll-progress">00</span>
+              <span className="text-muted-foreground text-base">/100</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Horizontal track */}
+      <div className="lg:pl-[max(2.5rem,calc((100vw-1600px)/2+2.5rem))]">
+        <div
+          ref={trackRef}
+          className="flex flex-col lg:flex-row gap-6 lg:gap-8 lg:w-max"
+        >
+          {HORIZONTAL_ITEMS.map((item) => (
+            <article
+              key={item.num}
+              className="group relative flex-shrink-0 w-full lg:w-[480px] border border-border bg-card p-8 lg:p-10 hover:border-emerald/40 transition-colors duration-500 flex flex-col"
+            >
+              <div className="flex items-start justify-between mb-8">
+                <span className="font-display text-7xl text-emerald/20 leading-none group-hover:text-emerald/40 transition-colors duration-500">
+                  {item.num}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Capability
+                </span>
+              </div>
+              <h3 className="font-display text-3xl lg:text-4xl text-bone mb-4 group-hover:text-emerald transition-colors duration-500">
+                {item.title}
+              </h3>
+              <p className="text-muted-foreground leading-relaxed mb-8 flex-1">
+                {item.desc}
+              </p>
+              <div className="flex flex-wrap gap-2 pt-6 border-t border-border">
+                {item.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground group-hover:border-bone/30 transition-colors"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+
+          {/* End card */}
+          <article className="group relative flex-shrink-0 w-full lg:w-[400px] border border-dashed border-border bg-ink/40 flex flex-col items-center justify-center p-10 text-center">
+            <span className="font-display text-6xl text-emerald italic mb-4">→</span>
+            <h3 className="font-display text-3xl text-bone mb-3">
+              Let's talk
+            </h3>
+            <p className="text-muted-foreground text-sm leading-relaxed max-w-xs mb-8">
+              If these capabilities match what your team needs, I'd love to hear
+              about the problem you're solving.
+            </p>
+            <a
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald text-ink px-5 py-2.5 text-sm font-medium hover:bg-bone transition-colors"
+            >
+              Start a conversation →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
+}
