@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono, Fraunces } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import SmoothScroll from "@/components/portfolio/smooth-scroll";
@@ -9,11 +9,11 @@ import Navbar from "@/components/portfolio/navbar";
 import Footer from "@/components/portfolio/footer";
 import LoaderProvider from "@/components/portfolio/loader-provider";
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: "variable",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -73,7 +73,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${jakarta.variable} ${jetbrainsMono.variable} ${fraunces.variable} antialiased bg-background text-foreground`}
+        className={`${bricolage.variable} ${jetbrainsMono.variable} ${fraunces.variable} antialiased bg-background text-foreground`}
       >
         <SmoothScroll>
           <CustomCursor />
