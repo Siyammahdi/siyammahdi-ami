@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { PROFILE } from "@/lib/data/portfolio";
 
@@ -15,6 +15,10 @@ import { PROFILE } from "@/lib/data/portfolio";
  *
  * This is the ONLY loader — it handles both initial load and page
  * transitions, so the experience is consistent everywhere.
+ *
+ * The loader renders IMMEDIATELY (even during SSR) with the correct
+ * initial visual state via inline styles, so there's no flash of
+ * unstyled content before GSAP hydrates.
  */
 export default function Loader({ onDone }: { onDone: () => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -38,10 +42,10 @@ export default function Loader({ onDone }: { onDone: () => void }) {
       return () => clearTimeout(t);
     }
 
-    // Set initial states
+    // Set initial states (matches the inline styles, but ensures GSAP
+    // knows the starting values)
     gsap.set(".loader-line-1, .loader-line-2", { yPercent: 110, opacity: 0 });
     gsap.set(".loader-meta", { opacity: 0, y: 10 });
-    gsap.set(bar, { width: "0%" });
 
     const counterObj = { v: 0 };
 
@@ -137,22 +141,22 @@ export default function Loader({ onDone }: { onDone: () => void }) {
 
       {/* Center content */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6">
-        {/* Name with line-by-line reveal */}
+        {/* Name with line-by-line reveal — hidden via CSS class, animated by GSAP */}
         <h1 className="font-sans-display text-[14vw] sm:text-[12vw] lg:text-[9vw] leading-[0.9] tracking-[-0.045em] text-bone font-semibold text-center">
           <span className="block overflow-hidden">
-            <span className="loader-line-1 inline-block">
+            <span className="loader-line-1 inline-block opacity-0">
               {PROFILE.firstName}
             </span>
           </span>
           <span className="block overflow-hidden">
-            <span className="loader-line-2 inline-block italic font-display font-normal text-emerald">
+            <span className="loader-line-2 inline-block italic font-display font-normal text-emerald opacity-0">
               {PROFILE.lastName}
             </span>
           </span>
         </h1>
 
-        {/* Meta */}
-        <div className="loader-meta mt-6 font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground text-center">
+        {/* Meta — hidden initially */}
+        <div className="loader-meta mt-6 font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground text-center opacity-0">
           {PROFILE.role} · {PROFILE.location}
         </div>
       </div>
@@ -161,7 +165,9 @@ export default function Loader({ onDone }: { onDone: () => void }) {
       <div className="relative z-10 px-6 lg:px-10 pb-8">
         <div className="mx-auto max-w-[1600px]">
           <div className="flex items-center justify-between mb-4">
-            <span className="loader-meta font-mono text-[11px] uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+            <span
+              className="loader-meta font-mono text-[11px] uppercase tracking-widest text-muted-foreground flex items-center gap-2 opacity-0"
+            >
               <span className="h-1.5 w-1.5 rounded-full bg-emerald animate-pulse" />
               Portfolio · 2026
             </span>
