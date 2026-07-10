@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 
 /**
  * Premium page transition overlay.
- * The overlay element is always in the DOM but hidden (display:none) by default.
- * On pathname change (except first mount), it animates in to cover the screen,
- * then lifts to reveal the new page — no flash of new content.
+ *
+ * Uses useLayoutEffect to synchronously cover the screen BEFORE the
+ * browser paints the new page — this prevents any flash of new content.
+ * The overlay is always in the DOM, just hidden by default.
  */
 export default function PageTransition() {
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -18,7 +19,7 @@ export default function PageTransition() {
   const isFirstRender = useRef(true);
   const pathname = usePathname();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     // Skip transition on initial mount
     if (isFirstRender.current) {
       isFirstRender.current = false;
@@ -31,31 +32,37 @@ export default function PageTransition() {
     const line = lineRef.current;
     if (!overlay || !curtain || !label || !line) return;
 
-    // Instantly cover the screen (no flash)
-    gsap.set(overlay, { display: "flex", opacity: 1 });
-    gsap.set(curtain, { scaleY: 1, transformOrigin: "bottom" });
+    // INSTANTLY cover the screen — this runs before paint, so no flash
+    gsap.set(overlay, { display: "flex", opacity: 1, zIndex: 9998 });
+    gsap.set(curtain, { scaleY: 1, transformOrigin: "bottom", opacity: 1 });
     gsap.set(label, { opacity: 0, y: 20 });
     gsap.set(line, { scaleX: 0, transformOrigin: "left" });
 
+    // Use a tiny timeout to ensure the cover is painted before we animate
     const tl = gsap.timeline({
+      delay: 0.05,
       onComplete: () => {
         gsap.set(overlay, { display: "none" });
       },
     });
 
-    tl.to(line, { scaleX: 1, duration: 0.4, ease: "power3.out" })
-      .to(
-        label,
-        { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
-        0.1
-      )
-      .to({}, { duration: 0.25 })
-      .to(curtain, {
-        scaleY: 0,
-        transformOrigin: "top",
-        duration: 0.6,
-        ease: "power4.inOut",
-      })
+    // Phase 1: line draws across + label fades in
+    tl.to(line, { scaleX: 1, duration: 0.4, ease: "power3.out" }).to(
+      label,
+      { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
+      0.1
+    );
+
+    // Phase 2: hold
+    tl.to({}, { duration: 0.3 });
+
+    // Phase 3: curtain lifts to reveal new page
+    tl.to(curtain, {
+      scaleY: 0,
+      transformOrigin: "top",
+      duration: 0.6,
+      ease: "power4.inOut",
+    })
       .to(
         label,
         { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" },
@@ -81,7 +88,7 @@ export default function PageTransition() {
     <div
       ref={overlayRef}
       className="fixed inset-0 z-[9998] flex items-center justify-center"
-      style={{ display: "none" }}
+      style={{ display: "none", pointerEvents: "none" }}
       aria-hidden
     >
       <div
