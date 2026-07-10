@@ -6,22 +6,81 @@ import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowUpRight, Sparkles, Star, GitFork, Eye, Cpu } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Sparkles,
+  TrendingUp,
+  Zap,
+  Activity,
+  Gauge,
+  Layers,
+  Star,
+  GitFork,
+} from "lucide-react";
 import { PROFILE } from "@/lib/data/portfolio";
 import Magnetic from "../magnetic";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// Ghost cards for the vertical marquee — mini project/repo cards
+// Ghost cards — bigger, more creative with richer content
 const GHOST_CARDS = [
-  { icon: Star, label: "Halcyon Analytics", meta: "2.4B events/day", value: "94ms" },
-  { icon: GitFork, label: "Verse Studio", meta: "Open source", value: "1.2k" },
-  { icon: Eye, label: "Atlas Commerce", meta: "Time on site", value: "+41%" },
-  { icon: Cpu, label: "Loom OS", meta: "Deploy time", value: "-82%" },
-  { icon: Star, label: "Perf Toolkit", meta: "Lighthouse avg", value: "98" },
-  { icon: GitFork, label: "Motion System", meta: "GitHub stars", value: "4.8k" },
-  { icon: Eye, label: "Design System", meta: "Adopted by", value: "6 teams" },
-  { icon: Cpu, label: "Edge Renderer", meta: "p95 render", value: "94ms" },
+  {
+    icon: TrendingUp,
+    label: "Halcyon Analytics",
+    meta: "Events processed daily",
+    value: "2.4B",
+    accent: "#d4ff3f",
+  },
+  {
+    icon: Zap,
+    label: "Dashboard p95",
+    meta: "Edge-rendered response",
+    value: "94ms",
+    accent: "#d4ff3f",
+  },
+  {
+    icon: Activity,
+    label: "Atlas Commerce",
+    meta: "Time on site increase",
+    value: "+41%",
+    accent: "#e8945a",
+  },
+  {
+    icon: Gauge,
+    label: "Loom OS",
+    meta: "Deploy time reduction",
+    value: "-82%",
+    accent: "#e8945a",
+  },
+  {
+    icon: Star,
+    label: "Open Source",
+    meta: "GitHub stars total",
+    value: "4.8k",
+    accent: "#d4ff3f",
+  },
+  {
+    icon: GitFork,
+    label: "Verse Studio",
+    meta: "Active studios building",
+    value: "1.2k",
+    accent: "#d4ff3f",
+  },
+  {
+    icon: Layers,
+    label: "Design System",
+    meta: "Teams adopted",
+    value: "6",
+    accent: "#e8945a",
+  },
+  {
+    icon: Gauge,
+    label: "Lighthouse",
+    meta: "Average performance score",
+    value: "98",
+    accent: "#d4ff3f",
+  },
 ];
 
 export default function Hero() {
@@ -64,7 +123,7 @@ export default function Hero() {
         )
         .from(
           ".hero-headshot",
-          { scale: 0.9, opacity: 0, duration: 1.2, ease: "power3.out" },
+          { y: 60, opacity: 0, duration: 1.2, ease: "power3.out" },
           0.3
         )
         .from(
@@ -81,14 +140,14 @@ export default function Hero() {
       // Vertical marquee — scrolls infinitely
       gsap.to(".hero-vmarquee-track", {
         yPercent: -50,
-        duration: 20,
+        duration: 24,
         repeat: -1,
         ease: "none",
       });
 
-      // Parallax on scroll
+      // Parallax on scroll for headshot
       gsap.to(".hero-headshot", {
-        yPercent: -8,
+        yPercent: -6,
         ease: "none",
         scrollTrigger: {
           trigger: rootRef.current,
@@ -122,7 +181,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute bottom-0 -right-20 h-[400px] w-[400px] rounded-full bg-amber/[0.04] blur-[120px]" />
 
       {/* Main 3-column grid: left | center (headshot) | right (marquee) */}
-      <div className="relative mx-auto max-w-[1600px] w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+      <div className="relative mx-auto max-w-[1600px] w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-stretch">
         {/* LEFT COLUMN (5/12): headline → subtitle → CTAs → stats */}
         <div className="lg:col-span-5 flex flex-col justify-center">
           {/* Role label */}
@@ -189,13 +248,13 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* CENTER COLUMN (4/12): headshot image */}
-        <div className="lg:col-span-4 relative flex items-center justify-center min-h-[400px] lg:min-h-[600px]">
+        {/* CENTER COLUMN (4/12): headshot image — centered horizontally, anchored to bottom */}
+        <div className="lg:col-span-4 relative flex justify-center min-h-[400px] lg:min-h-[600px] items-end">
           {/* Glow behind headshot */}
-          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[300px] w-[300px] rounded-full bg-emerald/[0.08] blur-[100px]" />
+          <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[400px] w-[300px] rounded-full bg-emerald/[0.1] blur-[100px]" />
 
-          {/* Headshot with mask blend — fades edges into background */}
-          <div className="hero-headshot relative w-full max-w-[320px] lg:max-w-[380px] aspect-[3/4]">
+          {/* Headshot — anchored to bottom, mask blends edges into background */}
+          <div className="hero-headshot relative w-full max-w-[340px] lg:max-w-[400px] h-[400px] lg:h-[580px]">
             <Image
               src="/images/misc/headshot-generated.png"
               alt={`${PROFILE.name} — ${PROFILE.role}`}
@@ -205,15 +264,17 @@ export default function Hero() {
               className="object-cover object-top"
               style={{
                 maskImage:
-                  "radial-gradient(ellipse 80% 90% at 50% 40%, black 50%, transparent 85%)",
+                  "radial-gradient(ellipse 75% 85% at 50% 35%, black 45%, transparent 80%), linear-gradient(to bottom, black 0%, black 85%, transparent 100%)",
                 WebkitMaskImage:
-                  "radial-gradient(ellipse 80% 90% at 50% 40%, black 50%, transparent 85%)",
+                  "radial-gradient(ellipse 75% 85% at 50% 35%, black 45%, transparent 80%), linear-gradient(to bottom, black 0%, black 85%, transparent 100%)",
+                maskComposite: "intersect",
+                WebkitMaskComposite: "source-in",
               }}
             />
           </div>
 
-          {/* Floating badge on headshot */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 lg:bottom-12 inline-flex items-center gap-2 rounded-full bg-card/80 backdrop-blur-md border border-border px-4 py-2 z-10">
+          {/* Floating badge — positioned at the bottom center over the headshot */}
+          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-card/80 backdrop-blur-md border border-border px-4 py-2 z-10">
             <span className="h-2 w-2 rounded-full bg-emerald animate-pulse" />
             <span className="font-mono text-[10px] uppercase tracking-widest text-bone">
               Available for work
@@ -221,58 +282,75 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN (3/12): vertical marquee of ghost cards with masked edges */}
-        <div className="hero-marquee-col lg:col-span-3 relative h-[500px] lg:h-[640px] overflow-hidden">
-          {/* Top fade mask */}
+        {/* RIGHT COLUMN (3/12): vertical marquee with CSS mask (no overlay) */}
+        <div className="hero-marquee-col lg:col-span-3 relative h-[520px] lg:h-[640px] overflow-hidden">
+          {/* CSS mask — fades top and bottom without solid color overlay */}
           <div
-            className="absolute top-0 left-0 right-0 h-24 z-10 pointer-events-none"
+            className="absolute inset-0"
             style={{
-              background:
-                "linear-gradient(to bottom, var(--ink) 0%, transparent 100%)",
+              maskImage:
+                "linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)",
             }}
-          />
-          {/* Bottom fade mask */}
-          <div
-            className="absolute bottom-0 left-0 right-0 h-24 z-10 pointer-events-none"
-            style={{
-              background:
-                "linear-gradient(to top, var(--ink) 0%, transparent 100%)",
-            }}
-          />
+          >
+            {/* Marquee label */}
+            <div className="absolute top-2 left-0 right-0 z-20 text-center">
+              <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
+                Live activity
+              </span>
+            </div>
 
-          {/* Marquee label */}
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20">
-            <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
-              Live activity
-            </span>
-          </div>
+            {/* Vertical marquee track — bigger, more creative cards */}
+            <div className="hero-vmarquee-track flex flex-col gap-4 px-1 pt-8">
+              {[...GHOST_CARDS, ...GHOST_CARDS].map((card, i) => {
+                const Icon = card.icon;
+                return (
+                  <div
+                    key={i}
+                    className="ghost-card group relative rounded-2xl border border-border bg-card/60 backdrop-blur-md p-4 hover:border-emerald/40 hover:bg-card/80 transition-all duration-300 overflow-hidden"
+                  >
+                    {/* Accent line at top */}
+                    <div
+                      className="absolute top-0 left-0 right-0 h-px opacity-40"
+                      style={{ background: card.accent }}
+                    />
 
-          {/* Vertical marquee track */}
-          <div className="hero-vmarquee-track flex flex-col gap-3 px-2">
-            {[...GHOST_CARDS, ...GHOST_CARDS].map((card, i) => {
-              const Icon = card.icon;
-              return (
-                <div
-                  key={i}
-                  className="ghost-card flex items-center gap-3 rounded-xl border border-border bg-card/50 backdrop-blur-sm px-3.5 py-3 hover:border-emerald/30 transition-colors"
-                >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald/10 border border-emerald/20 text-emerald flex-shrink-0">
-                    <Icon className="h-3.5 w-3.5" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs text-bone truncate font-medium">
-                      {card.label}
+                    {/* Icon + value row */}
+                    <div className="flex items-start justify-between mb-3">
+                      <span
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-xl border"
+                        style={{
+                          backgroundColor: `${card.accent}15`,
+                          borderColor: `${card.accent}40`,
+                          color: card.accent,
+                        }}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <div className="font-sans-display text-2xl font-semibold tabular-nums tracking-[-0.02em]" style={{ color: card.accent }}>
+                        {card.value}
+                      </div>
                     </div>
-                    <div className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground truncate">
-                      {card.meta}
+
+                    {/* Label + meta */}
+                    <div>
+                      <div className="text-sm text-bone font-medium leading-tight">
+                        {card.label}
+                      </div>
+                      <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mt-1">
+                        {card.meta}
+                      </div>
+                    </div>
+
+                    {/* Hover arrow */}
+                    <div className="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
                     </div>
                   </div>
-                  <div className="font-sans-display text-sm text-emerald font-semibold tabular-nums flex-shrink-0">
-                    {card.value}
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
