@@ -33,7 +33,7 @@ export default function WorkPage() {
                   <span className="word inline-block">A small set of</span>
                 </span>
                 <span className="split-line">
-                  <span className="word inline-block italic text-emerald">
+                  <span className="word inline-block italic font-display font-normal text-emerald">
                     shipped
                   </span>{" "}
                   <span className="word inline-block">products.</span>

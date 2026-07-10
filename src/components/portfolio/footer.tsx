@@ -93,7 +93,7 @@ export default function Footer() {
               <span className="footer-word inline-block">Let's build</span>
             </span>
             <span className="split-line">
-              <span className="footer-word inline-block italic text-emerald">
+              <span className="footer-word inline-block italic font-display font-normal text-emerald">
                 something
               </span>
             </span>

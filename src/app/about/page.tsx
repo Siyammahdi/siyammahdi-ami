@@ -39,7 +39,7 @@ export default function AboutPage() {
                   <span className="word inline-block">who treats the</span>
                 </span>
                 <span className="split-line">
-                  <span className="word inline-block italic text-emerald">
+                  <span className="word inline-block italic font-display font-normal text-emerald">
                     interface
                   </span>{" "}
                   <span className="word inline-block">as a craft.</span>
@@ -105,7 +105,7 @@ export default function AboutPage() {
                   <span className="word inline-block">Where I've</span>
                 </span>
                 <span className="split-line">
-                  <span className="word inline-block italic text-emerald">
+                  <span className="word inline-block italic font-display font-normal text-emerald">
                     been
                   </span>{" "}
                   <span className="word inline-block">— and why.</span>
@@ -156,7 +156,7 @@ export default function AboutPage() {
                 </span>
                 <span className="split-line">
                   <span className="word inline-block">I won't</span>{" "}
-                  <span className="word inline-block italic text-emerald">
+                  <span className="word inline-block italic font-display font-normal text-emerald">
                     compromise on.
                   </span>
                 </span>
@@ -202,7 +202,7 @@ export default function AboutPage() {
                   <span className="word inline-block">The stack I</span>
                 </span>
                 <span className="split-line">
-                  <span className="word inline-block italic text-emerald">
+                  <span className="word inline-block italic font-display font-normal text-emerald">
                     reach for.
                   </span>
                 </span>
@@ -225,7 +225,7 @@ export default function AboutPage() {
                   <span className="word inline-block">Seven years,</span>
                 </span>
                 <span className="split-line">
-                  <span className="word inline-block italic text-emerald">
+                  <span className="word inline-block italic font-display font-normal text-emerald">
                     four teams,
                   </span>
                 </span>
@@ -252,7 +252,7 @@ export default function AboutPage() {
                 </span>
                 <span className="split-line">
                   <span className="word inline-block">to</span>{" "}
-                  <span className="word inline-block italic text-emerald">
+                  <span className="word inline-block italic font-display font-normal text-emerald">
                     work together.
                   </span>
                 </span>
@@ -282,7 +282,7 @@ export default function AboutPage() {
           >
             <span className="split-line">
               <span className="word inline-block">See the</span>{" "}
-              <Link href="/work" className="word inline-block italic text-emerald hover:underline">
+              <Link href="/work" className="word inline-block italic font-display font-normal text-emerald hover:underline">
                 work
               </Link>
               <span className="word inline-block">.</span>

@@ -247,12 +247,14 @@
 }
 
 /* ---------- Split-text line wrapper ---------- */
-/* Extra padding so descenders (g, y, p, q, italic tails) aren't clipped */
+/* Extra padding so descenders (g, y, p, q, italic tails) aren't clipped.
+   Increased for Fraunces italic which has deep descenders. */
 .split-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
+  padding-bottom: 0.25em;
+  margin-bottom: -0.25em;
+  padding-right: 0.08em;
 }
 
 /* ---------- Section divider line ---------- */

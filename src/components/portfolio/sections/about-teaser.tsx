@@ -76,7 +76,7 @@ export default function AboutTeaser() {
                 <span className="word inline-block">who treats the</span>
               </span>
               <span className="split-line">
-                <span className="word inline-block italic text-emerald">
+                <span className="word inline-block italic font-display font-normal text-emerald">
                   interface
                 </span>{" "}
                 <span className="word inline-block">as a craft.</span>

@@ -111,7 +111,7 @@ export default function TabbedProjects() {
               [ 02.2 ] All Projects
             </span>
             <h2 className="mt-4 font-display text-4xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-bone">
-              Browse by <span className="italic text-emerald">category</span>.
+              Browse by <span className="italic font-display font-normal text-emerald">category</span>.
             </h2>
           </div>
           <div className="lg:col-span-4">

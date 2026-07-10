@@ -120,7 +120,7 @@ export default function HorizontalScroll() {
             <h2 className="hscroll-headline mt-4 font-sans-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-[-0.04em] text-bone font-semibold">
               <span className="split-line">
                 <span className="word inline-block">What I</span>{" "}
-                <span className="word inline-block italic text-emerald">
+                <span className="word inline-block italic font-display font-normal text-emerald">
                   bring
                 </span>
               </span>

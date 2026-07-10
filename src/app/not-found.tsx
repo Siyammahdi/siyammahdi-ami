@@ -19,7 +19,7 @@ export default function NotFound() {
             <span className="word inline-block">This page</span>
           </span>
           <span className="split-line">
-            <span className="word inline-block italic text-emerald">
+            <span className="word inline-block italic font-display font-normal text-emerald">
               doesn't exist
             </span>
             <span className="word inline-block">.</span>

@@ -30,7 +30,7 @@ export default function ContactPage() {
                   <span className="word inline-block">Let's build</span>
                 </span>
                 <span className="split-line">
-                  <span className="word inline-block italic text-emerald">
+                  <span className="word inline-block italic font-display font-normal text-emerald">
                     something
                   </span>
                 </span>

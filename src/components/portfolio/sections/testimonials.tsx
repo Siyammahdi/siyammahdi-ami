@@ -44,7 +44,7 @@ export default function Testimonials() {
                 <span className="word inline-block">Trusted by</span>
               </span>
               <span className="split-line">
-                <span className="word inline-block italic text-emerald">
+                <span className="word inline-block italic font-display font-normal text-emerald">
                   thoughtful
                 </span>{" "}
                 <span className="word inline-block">teams.</span>

@@ -63,7 +63,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                   </span>
                 </span>
                 <span className="split-line">
-                  <span className="word inline-block italic text-emerald">
+                  <span className="word inline-block italic font-display font-normal text-emerald">
                     {project.name.split(" ").slice(1).join(" ")}
                   </span>
                 </span>
