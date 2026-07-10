@@ -7,7 +7,6 @@ import CustomCursor from "@/components/portfolio/custom-cursor";
 import ScrollProgress from "@/components/portfolio/scroll-progress";
 import Navbar from "@/components/portfolio/navbar";
 import Footer from "@/components/portfolio/footer";
-import PageTransition from "@/components/portfolio/page-transition";
 import LoaderProvider from "@/components/portfolio/loader-provider";
 
 const inter = Inter({
@@ -78,7 +77,6 @@ export default function RootLayout({
           <CustomCursor />
           <ScrollProgress />
           <LoaderProvider />
-          <PageTransition />
           <div className="relative z-10 min-h-screen flex flex-col">
             <Navbar />
             <main className="flex-1">{children}</main>

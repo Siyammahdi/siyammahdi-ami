@@ -6,9 +6,9 @@ import Loader from "./loader";
 /**
  * Client wrapper that manages the loader's mount state and scroll lock.
  *
- * Uses useSyncExternalStore to avoid the setState-in-effect lint rule
- * for the mounted check. The loading state is only updated via the
- * onDone callback (an event handler), not in an effect.
+ * The loader plays on EVERY page load — initial visit, page navigation,
+ * and reloads. This ensures a consistent loading experience everywhere.
+ * The Loader itself calls onDone when its animation completes.
  */
 function useMounted() {
   return useSyncExternalStore(

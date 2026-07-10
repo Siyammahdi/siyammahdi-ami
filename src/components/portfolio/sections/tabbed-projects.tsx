@@ -18,17 +18,49 @@ export default function TabbedProjects() {
 
   useGSAP(
     () => {
-      gsap.from(".tab-btn", {
-        y: 20,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.05,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".tab-bar",
-          start: "top 85%",
-        },
-      });
+      // Use fromTo with immediateRender: false and toggleActions to ensure
+      // buttons are always visible, even if ScrollTrigger doesn't fire.
+      // Also add a fallback: if the element is already in viewport on load,
+      // animate immediately.
+      const tabBar = rootRef.current?.querySelector(".tab-bar");
+      if (!tabBar) return;
+
+      const rect = tabBar.getBoundingClientRect();
+      const inViewport = rect.top < window.innerHeight && rect.bottom > 0;
+
+      if (inViewport) {
+        // Already in viewport — animate immediately without ScrollTrigger
+        gsap.fromTo(
+          ".tab-btn",
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.05,
+            ease: "power3.out",
+            delay: 0.3,
+          }
+        );
+      } else {
+        // Below viewport — use ScrollTrigger
+        gsap.fromTo(
+          ".tab-btn",
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.05,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: ".tab-bar",
+              start: "top 85%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
+      }
     },
     { scope: rootRef }
   );
