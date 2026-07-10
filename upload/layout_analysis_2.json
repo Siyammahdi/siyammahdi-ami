@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "A) The right half of the hero section is BOTH: a photographic portrait of a person (the man) with a floating card/panel of three service items overlaid on the right side of the image.  \nB) The three service items are located in the right column, as a floating card/panel positioned on the right side of the photographic portrait.  \nC) The Z-order is: top navigation bar (over the entire hero section) → photographic portrait (background) → floating service card (foreground, overlapping the right portion of the portrait). The service card overlaps the photo.  \nD) The two CTA buttons (\"CHAT WITH ME\" / \"START A PROJECT\") are directly under the headline (\"Taaz Patel is Right Here!\") in the left column.  \nE) The two stats (\"98% Satisfaction Rate\" / \"100+ Projects Delivered\") are at the very bottom of the left column, below the CTA buttons.  \nF) The top navigation bar spans the full width, including over the image.  \nG) Yes, there are small icon symbols next to each service item:  \n   - Next to \"PROTOTYPING\": A lightbulb icon (to the left of the label).  \n   - Next to \"INDUSTRIAL DESIGN\": A gear icon (to the left of the label).  \n   - Next to \"DESIGN CONSULTING\": A speech bubble icon (to the left of the label).  \nH) Visible text elements, top to bottom, left to right:  \n   - \"TaazPatel\" (top left, logo)  \n   - \"ABOUT\" (top navigation)  \n   - \"SERVICES\" (top navigation)  \n   - \"WORKS\" (top navigation)  \n   - \"BLOG\" (top navigation)  \n   - \"taazpatel@gmail.com\" (top right, contact)  \n   - \"Taaz Patel is Right Here!\" (headline, left column)  \n   - \"With a seasoned eye for design, I like to transform ideas into tangible products that speak out their functionality.\" (subheadline, left column)  \n   - \"CHAT WITH ME\" (CTA button, left column)  \n   - \"START A PROJECT\" (CTA button, left column)  \n   - \"98%\" (stat, left column)  \n   - \"Satisfaction Rate\" (stat label, left column)  \n   - \"100+\" (stat, left column)  \n   - \"Projects Delivered\" (stat label, left column)  \n   - \"PROTOTYPING\" (service item, right column)  \n   - \"I offer you prototyping services that could help your product concepts come to life.\" (service description, right column)  \n   - \"INDUSTRIAL DESIGN\" (service item, right column)  \n   - \"I develop the physical appearance and functionality of products, from concept to production.\" (service description, right column)  \n   - \"DESIGN CONSULTING\" (service item, right column)  \n   - \"I provide an expert guidance on design strategy, market trends, and product positioning.\" (service description, right column)",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783665729,
+  "id": "202607101441576a6697ad182c46f3",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202607101441576a6697ad182c46f3",
+  "usage": {
+    "completion_tokens": 653,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 527,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 1180
+  }
+}

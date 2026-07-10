@@ -2,29 +2,32 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowUpRight, Sparkles, Zap, Code2, Layers } from "lucide-react";
-import { PROFILE } from "@/lib/data/portfolio";
+import { ArrowDown, ArrowUpRight, Sparkles, Code2, Layers, Zap } from "lucide-react";
+import { PROFILE, ABOUT } from "@/lib/data/portfolio";
 import Magnetic from "../magnetic";
-import TechIcon from "../tech-icon";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const MARQUEE_ITEMS = [
-  "Full-Stack Engineering",
-  "Interface Design",
-  "Motion Systems",
-  "Performance Audits",
-  "Design Systems",
-  "Real-time Apps",
-];
-
-const LIVE_STATUS = [
-  { label: "Now", value: "Building Verse Studio", icon: Code2 },
-  { label: "Stack", value: "Next.js · GSAP · tRPC", icon: Layers },
-  { label: "Status", value: "Open to work Q3 2026", icon: Zap },
+const SERVICES = [
+  {
+    icon: Code2,
+    label: "Product Engineering",
+    desc: "End-to-end feature work — schema to scroll animation.",
+  },
+  {
+    icon: Layers,
+    label: "Design Systems",
+    desc: "Token-driven systems that scale across teams.",
+  },
+  {
+    icon: Zap,
+    label: "Motion & Interaction",
+    desc: "GSAP work that respects performance and story.",
+  },
 ];
 
 export default function Hero() {
@@ -34,25 +37,22 @@ export default function Hero() {
     () => {
       const tl = gsap.timeline({ delay: 0.6 });
 
-      // Badge slides in
-      tl.from(".hero-badge", {
-        y: -20,
+      tl.from(".hero-role", {
+        y: 20,
         opacity: 0,
         duration: 0.6,
         ease: "power3.out",
       })
-        // Headline words rise up
         .from(
           ".hero-line .word",
           {
             yPercent: 110,
             duration: 1,
-            stagger: 0.07,
+            stagger: 0.08,
             ease: "power4.out",
           },
           0.1
         )
-        // Subtitle fades in
         .from(
           ".hero-subtitle",
           {
@@ -61,9 +61,8 @@ export default function Hero() {
             duration: 0.7,
             ease: "power3.out",
           },
-          0.7
+          0.6
         )
-        // CTAs slide up
         .from(
           ".hero-cta",
           {
@@ -73,40 +72,38 @@ export default function Hero() {
             stagger: 0.1,
             ease: "power3.out",
           },
-          0.85
+          0.8
         )
-        // Status panel slides in from right
-        .from(
-          ".hero-panel",
-          {
-            x: 40,
-            opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
-          },
-          0.5
-        )
-        // Marquee fades in
-        .from(
-          ".hero-marquee",
-          {
-            opacity: 0,
-            duration: 0.6,
-            ease: "power2.out",
-          },
-          1
-        )
-        // Stats counter
         .from(
           ".hero-stat",
           {
             y: 24,
             opacity: 0,
             duration: 0.5,
-            stagger: 0.08,
+            stagger: 0.1,
             ease: "power3.out",
           },
-          1.1
+          1
+        )
+        .from(
+          ".hero-image-wrap",
+          {
+            scale: 0.95,
+            opacity: 0,
+            duration: 1,
+            ease: "power3.out",
+          },
+          0.3
+        )
+        .from(
+          ".hero-service-card",
+          {
+            x: 40,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out",
+          },
+          0.8
         )
         .from(
           ".hero-footer",
@@ -118,37 +115,20 @@ export default function Hero() {
           1.3
         );
 
-      // Marquee infinite scroll
-      gsap.to(".hero-marquee-track", {
-        xPercent: -50,
-        duration: 25,
-        repeat: -1,
-        ease: "none",
-      });
-
-      // Floating orbit badges
-      gsap.to(".hero-orbit", {
-        rotate: 360,
-        duration: 40,
-        repeat: -1,
-        ease: "none",
-        transformOrigin: "50% 50%",
-      });
-
-      // Pulse on the live dot
-      gsap.to(".hero-live-dot", {
-        scale: 1.4,
-        opacity: 0.4,
-        duration: 1.2,
-        repeat: -1,
-        yoyo: true,
-        ease: "power1.inOut",
-      });
-
       // Parallax on scroll
-      gsap.to(".hero-content", {
-        yPercent: -15,
-        opacity: 0.4,
+      gsap.to(".hero-image-wrap", {
+        yPercent: -8,
+        ease: "none",
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 1,
+        },
+      });
+
+      gsap.to(".hero-service-card", {
+        yPercent: -12,
         ease: "none",
         scrollTrigger: {
           trigger: rootRef.current,
@@ -165,11 +145,11 @@ export default function Hero() {
     <section
       ref={rootRef}
       id="hero"
-      className="relative min-h-[100svh] flex flex-col justify-between pt-28 lg:pt-32 pb-8 px-6 lg:px-10 overflow-hidden"
+      className="relative min-h-[100svh] flex flex-col pt-28 lg:pt-32 pb-8 px-6 lg:px-10 overflow-hidden"
     >
       {/* Background dot grid */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.15]"
+        className="pointer-events-none absolute inset-0 opacity-[0.12]"
         style={{
           backgroundImage:
             "radial-gradient(circle, var(--border) 1px, transparent 1px)",
@@ -178,232 +158,182 @@ export default function Hero() {
       />
 
       {/* Glow orbs */}
-      <div className="pointer-events-none absolute -top-40 -right-20 h-[500px] w-[500px] rounded-full bg-emerald/[0.07] blur-[140px]" />
-      <div className="pointer-events-none absolute bottom-1/3 -left-20 h-[400px] w-[400px] rounded-full bg-amber/[0.05] blur-[120px]" />
+      <div className="pointer-events-none absolute -top-40 -right-20 h-[500px] w-[500px] rounded-full bg-emerald/[0.06] blur-[140px]" />
+      <div className="pointer-events-none absolute bottom-0 -left-20 h-[400px] w-[400px] rounded-full bg-amber/[0.04] blur-[120px]" />
 
-      {/* Floating tech orbit badges (decorative) — more visible */}
-      <div className="hero-orbit pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 hidden xl:block">
-        <div className="relative h-[700px] w-[700px]">
-          <FloatingTech icon="Next.js" angle={15} radius={320} />
-          <FloatingTech icon="TypeScript" angle={75} radius={320} />
-          <FloatingTech icon="GSAP" angle={135} radius={320} />
-          <FloatingTech icon="React" angle={195} radius={320} />
-          <FloatingTech icon="PostgreSQL" angle={255} radius={320} />
-          <FloatingTech icon="Tailwind CSS" angle={315} radius={320} />
-        </div>
-      </div>
-
-      <div className="hero-content relative mx-auto max-w-[1600px] w-full flex-1 flex flex-col justify-center">
-        {/* Top row: badge + meta */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 lg:mb-10">
-          <div className="hero-badge inline-flex items-center gap-2.5 rounded-full border border-border bg-card/40 backdrop-blur-sm px-4 py-2">
-            <span className="hero-live-dot inline-block h-2 w-2 rounded-full bg-emerald" />
-            <span className="font-mono text-[11px] uppercase tracking-widest text-bone">
-              {PROFILE.availability}
+      {/* Main 2-column grid */}
+      <div className="relative mx-auto max-w-[1600px] w-full flex-1 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        {/* LEFT COLUMN: headline → subtitle → CTAs → stats */}
+        <div className="flex flex-col justify-center order-2 lg:order-1">
+          {/* Role label */}
+          <div className="hero-role inline-flex items-center gap-2 mb-5">
+            <Sparkles className="h-3.5 w-3.5 text-emerald" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald">
+              {PROFILE.role} · {PROFILE.location}
             </span>
           </div>
-          <div className="hidden md:flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-            <span>{PROFILE.location}</span>
-            <span className="h-px w-8 bg-border" />
-            <span>Est. 2018</span>
+
+          {/* Headline */}
+          <h1 className="font-sans-display text-[14vw] sm:text-[11vw] lg:text-[6vw] leading-[0.92] tracking-[-0.045em] text-bone font-semibold">
+            <span className="hero-line split-line">
+              <span className="word inline-block mr-[0.12em]">{PROFILE.firstName}</span>
+              <span className="word inline-block italic font-display font-normal text-emerald">
+                {PROFILE.lastName}
+              </span>
+            </span>
+            <span className="hero-line split-line">
+              <span className="word inline-block">is</span>{" "}
+              <span className="word inline-block italic font-display font-normal text-amber">
+                right here.
+              </span>
+            </span>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="hero-subtitle mt-6 max-w-lg text-base lg:text-lg text-muted-foreground leading-relaxed text-balance">
+            {PROFILE.longTagline}
+          </p>
+
+          {/* CTAs */}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="hero-cta">
+              <Magnetic strength={0.4}>
+                <Link
+                  href="/work"
+                  className="group inline-flex items-center gap-3 rounded-full bg-emerald text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors"
+                >
+                  See selected work
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-emerald group-hover:rotate-45 transition-transform duration-500">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </Link>
+              </Magnetic>
+            </div>
+            <div className="hero-cta">
+              <Magnetic strength={0.3}>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card/40 backdrop-blur-sm px-5 py-3 text-sm text-bone hover:border-emerald/60 hover:text-emerald transition-colors"
+                >
+                  Start a project
+                </Link>
+              </Magnetic>
+            </div>
+          </div>
+
+          {/* Stats row at bottom of left column */}
+          <div className="mt-10 lg:mt-14 grid grid-cols-2 gap-6 lg:gap-10 max-w-md">
+            {PROFILE.stats.slice(0, 2).map((s) => (
+              <StatCard key={s.label} {...s} />
+            ))}
           </div>
         </div>
 
-        {/* Main grid: headline + status panel */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Headline column */}
-          <div className="lg:col-span-8">
-            {/* Role label */}
-            <div className="hero-badge mb-5 flex items-center gap-2">
-              <Sparkles className="h-3.5 w-3.5 text-emerald" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-emerald">
-                {PROFILE.role}
+        {/* RIGHT COLUMN: image with floating service card */}
+        <div className="relative order-1 lg:order-2 h-[420px] sm:h-[500px] lg:h-[600px]">
+          {/* Image container */}
+          <div className="hero-image-wrap absolute inset-0 rounded-2xl overflow-hidden border border-border">
+            <Image
+              src="/images/misc/workspace.jpg"
+              alt="Aarav's workspace — where the engineering happens"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+            {/* Gradient overlay for depth */}
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
+
+            {/* Top-left badge on image */}
+            <div className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-ink/60 backdrop-blur-md border border-border px-3.5 py-2">
+              <span className="h-2 w-2 rounded-full bg-emerald animate-pulse" />
+              <span className="font-mono text-[10px] uppercase tracking-widest text-bone">
+                Currently building
               </span>
             </div>
 
-            {/* Big headline */}
-            <h1 className="font-sans-display text-[12vw] sm:text-[10vw] lg:text-[7vw] leading-[0.9] tracking-[-0.045em] text-bone font-semibold">
-              <span className="hero-line split-line">
-                <span className="word inline-block mr-[0.12em]">{PROFILE.firstName}</span>
-                <span className="word inline-block italic font-display font-normal text-emerald">
-                  {PROFILE.lastName}
-                </span>
-              </span>
-              <span className="hero-line split-line">
-                <span className="word inline-block">builds</span>{" "}
-                <span className="word inline-block">fast,</span>
-              </span>
-              <span className="hero-line split-line">
-                <span className="word inline-block">considered</span>{" "}
-                <span className="word inline-block italic font-display font-normal text-amber">
-                  software.
-                </span>
-              </span>
-            </h1>
-
-            {/* Subtitle */}
-            <p className="hero-subtitle mt-6 max-w-xl text-base lg:text-lg text-muted-foreground leading-relaxed text-balance">
-              {PROFILE.longTagline}
-            </p>
-
-            {/* CTAs */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <div className="hero-cta">
-                <Magnetic strength={0.4}>
-                  <Link
-                    href="/work"
-                    className="group inline-flex items-center gap-3 rounded-full bg-emerald text-ink pl-6 pr-2 py-2 font-medium hover:bg-bone transition-colors"
-                  >
-                    See selected work
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-emerald group-hover:rotate-45 transition-transform duration-500">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </Link>
-                </Magnetic>
+            {/* Bottom-left name plate on image */}
+            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-bone/60 mb-1">
+                  Based in
+                </div>
+                <div className="font-display text-xl text-bone">
+                  {PROFILE.location}
+                </div>
               </div>
-              <div className="hero-cta">
-                <Magnetic strength={0.3}>
-                  <Link
-                    href="/about"
-                    className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm text-bone hover:border-emerald/60 hover:text-emerald transition-colors"
-                  >
-                    More about me
-                  </Link>
-                </Magnetic>
+              <div className="text-right">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-bone/60 mb-1">
+                  Est.
+                </div>
+                <div className="font-display text-xl text-emerald">2018</div>
               </div>
             </div>
           </div>
 
-          {/* Status panel column */}
-          <div className="hero-panel lg:col-span-4">
-            <div className="rounded-2xl border border-border bg-card/70 backdrop-blur-xl overflow-hidden shadow-2xl shadow-emerald/[0.03]">
-              {/* Panel header */}
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-ink/40">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald animate-pulse" />
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-bone">
-                    Live Status
-                  </span>
-                </div>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  v3.0
-                </span>
-              </div>
-
-              {/* Panel body */}
-              <div className="divide-y divide-border">
-                {LIVE_STATUS.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.label}
-                      className="flex items-center gap-4 px-5 py-4 hover:bg-card transition-colors"
-                    >
-                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald/10 border border-emerald/20 text-emerald flex-shrink-0">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                          {item.label}
-                        </div>
-                        <div className="text-sm text-bone truncate">
-                          {item.value}
-                        </div>
+          {/* Floating service card — sibling of image, positioned to overlap */}
+          <div className="hero-service-card absolute bottom-4 -left-4 lg:-left-8 w-[240px] lg:w-[280px] rounded-2xl border border-border bg-card/95 backdrop-blur-xl overflow-hidden shadow-2xl shadow-emerald/[0.05] z-20">
+            {/* Card header */}
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-ink/40">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-bone">
+                What I do
+              </span>
+              <span className="h-2 w-2 rounded-full bg-emerald animate-pulse" />
+            </div>
+            {/* Card body — 3 services */}
+            <div className="divide-y divide-border">
+              {SERVICES.map((s) => {
+                const Icon = s.icon;
+                return (
+                  <div
+                    key={s.label}
+                    className="flex items-start gap-2.5 px-4 py-2.5 hover:bg-ink/40 transition-colors"
+                  >
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald/10 border border-emerald/20 text-emerald flex-shrink-0 mt-0.5">
+                      <Icon className="h-3.5 w-3.5" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-mono text-[9px] uppercase tracking-widest text-emerald mb-0.5">
+                        {s.label}
+                      </div>
+                      <div className="text-[10px] text-muted-foreground leading-snug line-clamp-1">
+                        {s.desc}
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-
-              {/* Panel footer with socials */}
-              <div className="px-5 py-4 border-t border-border bg-ink/40">
-                <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-2.5">
-                  Connect
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {PROFILE.social.map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-full border border-border px-2.5 py-1 text-[10px] text-muted-foreground hover:border-emerald/60 hover:text-emerald transition-colors"
-                    >
-                      {s.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Marquee ticker */}
-      <div className="hero-marquee relative border-y border-border py-3 mb-6 overflow-hidden">
-        <div className="hero-marquee-track inline-flex whitespace-nowrap">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-            <span
-              key={i}
-              className="inline-flex items-center font-display text-xl lg:text-2xl text-bone/70 italic px-6"
-            >
-              {item}
-              <span className="text-emerald not-italic font-mono text-xs mx-5">✦</span>
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Stats + footer */}
-      <div className="relative mx-auto max-w-[1600px] w-full">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-10 mb-6">
-          {PROFILE.stats.map((s) => (
-            <StatCard key={s.label} {...s} />
-          ))}
-        </div>
-
+      {/* Bottom footer row */}
+      <div className="relative mx-auto max-w-[1600px] w-full mt-12 lg:mt-16">
+        <div className="section-line mb-5" />
         <div className="hero-footer flex items-center justify-between">
           <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground flex items-center gap-2">
             <ArrowDown className="h-3 w-3 animate-bounce" />
             Scroll to explore
           </span>
+          <div className="hidden md:flex items-center gap-6">
+            {PROFILE.stats.slice(2).map((s) => (
+              <div key={s.label} className="text-right">
+                <span className="font-sans-display text-lg text-bone font-semibold tabular-nums">
+                  {s.value.toLocaleString()}{s.suffix}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground ml-2">
+                  {s.label}
+                </span>
+              </div>
+            ))}
+          </div>
           <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
             00 / Index
           </span>
         </div>
       </div>
     </section>
-  );
-}
-
-function FloatingTech({
-  icon,
-  angle,
-  radius,
-}: {
-  icon: string;
-  angle: number;
-  radius: number;
-}) {
-  const rad = (angle * Math.PI) / 180;
-  const x = Math.cos(rad) * radius;
-  const y = Math.sin(rad) * radius;
-
-  return (
-    <div
-      className="absolute top-1/2 left-1/2"
-      style={{ transform: `translate(${x}px, ${y}px)` }}
-    >
-      <div
-        className="inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-card/90 backdrop-blur-md px-3.5 py-2 shadow-lg shadow-emerald/[0.05]"
-        style={{ transform: `translate(-50%, -50%) rotate(${-angle}deg)` }}
-      >
-        <TechIcon name={icon} className="h-4 w-4" />
-        <span className="font-mono text-[10px] uppercase tracking-widest text-bone whitespace-nowrap">
-          {icon}
-        </span>
-      </div>
-    </div>
   );
 }
 
@@ -425,7 +355,7 @@ function StatCard({
         v: value,
         duration: 2,
         ease: "power2.out",
-        delay: 1.6,
+        delay: 1.4,
         onUpdate: () => {
           const el = ref.current?.querySelector(".stat-num");
           if (el) {
@@ -439,7 +369,7 @@ function StatCard({
 
   return (
     <div ref={ref} className="hero-stat">
-      <div className="font-sans-display text-4xl lg:text-5xl text-bone tabular-nums font-semibold tracking-[-0.02em]">
+      <div className="font-sans-display text-4xl lg:text-5xl text-emerald tabular-nums font-semibold tracking-[-0.02em]">
         <span className="stat-num">0{suffix}</span>
       </div>
       <div className="mt-1.5 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
