@@ -27,7 +27,7 @@ export default function WorkPage() {
               <AnimatedHeading
                 as="h1"
                 onMount
-                className="mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-bone"
+                className="mt-4 font-sans-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-[-0.04em] text-bone font-semibold"
               >
                 <span className="split-line">
                   <span className="word inline-block">A small set of</span>

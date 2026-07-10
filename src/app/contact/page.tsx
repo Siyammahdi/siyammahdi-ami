@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/lib/data/portfolio";
 import AnimatedHeading from "@/components/portfolio/animated-heading";
 import ContactForm from "@/components/portfolio/sections/contact-form";
-import Magnetic from "@/components/portfolio/magnetic";
+import ContactChannels from "@/components/portfolio/sections/contact-channels";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -25,7 +24,7 @@ export default function ContactPage() {
               <AnimatedHeading
                 as="h1"
                 onMount
-                className="mt-4 font-display text-5xl md:text-7xl lg:text-9xl leading-[0.92] tracking-tight text-bone"
+                className="mt-4 font-sans-display text-5xl md:text-7xl lg:text-9xl leading-[0.92] tracking-[-0.04em] text-bone font-semibold"
               >
                 <span className="split-line">
                   <span className="word inline-block">Let's build</span>
@@ -55,61 +54,8 @@ export default function ContactPage() {
       <section className="px-6 lg:px-10 pb-20 lg:pb-28">
         <div className="mx-auto max-w-[1600px] w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left column — channels */}
-          <div className="lg:col-span-5 space-y-3">
-            <Magnetic strength={0.2}>
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="group flex items-center justify-between rounded-2xl border border-border p-5 hover:border-emerald/60 hover:bg-card/60 transition-colors"
-              >
-                <div>
-                  <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-1">
-                    Email
-                  </div>
-                  <div className="text-lg text-bone group-hover:text-emerald transition-colors break-all">
-                    {PROFILE.email}
-                  </div>
-                </div>
-                <ArrowUpRight className="h-5 w-5 flex-shrink-0 ml-4 text-muted-foreground group-hover:text-emerald group-hover:rotate-45 transition-all duration-500" />
-              </a>
-            </Magnetic>
-
-            {PROFILE.social.map((s) => (
-              <Magnetic key={s.label} strength={0.2}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center justify-between rounded-2xl border border-border p-5 hover:border-emerald/60 hover:bg-card/60 transition-colors"
-                >
-                  <div>
-                    <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-1">
-                      {s.label}
-                    </div>
-                    <div className="text-lg text-bone group-hover:text-emerald transition-colors">
-                      {s.handle}
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-5 w-5 flex-shrink-0 ml-4 text-muted-foreground group-hover:text-emerald group-hover:rotate-45 transition-all duration-500" />
-                </a>
-              </Magnetic>
-            ))}
-
-            {/* Availability block */}
-            <div className="rounded-2xl border border-dashed border-border p-6 mt-6">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="h-2 w-2 rounded-full bg-emerald animate-pulse" />
-                <span className="font-mono text-[11px] uppercase tracking-widest text-emerald">
-                  Currently available
-                </span>
-              </div>
-              <p className="text-bone text-sm leading-relaxed">
-                Considering senior full-stack roles, founding-engineer
-                positions, and a small number of contract engagements.
-              </p>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                {PROFILE.location} · IST (UTC+5:30)
-              </p>
-            </div>
+          <div className="lg:col-span-5">
+            <ContactChannels />
           </div>
 
           {/* Right column — form */}

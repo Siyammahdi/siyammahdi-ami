@@ -6,6 +6,8 @@ import AnimatedHeading from "@/components/portfolio/animated-heading";
 import SectionHeader from "@/components/portfolio/section-header";
 import ServicesGrid from "@/components/portfolio/sections/services-grid";
 import ExperienceTimeline from "@/components/portfolio/sections/experience-timeline";
+import StackGrid from "@/components/portfolio/sections/stack-grid";
+import RevealImage from "@/components/portfolio/reveal-image";
 import Magnetic from "@/components/portfolio/magnetic";
 
 export const metadata: Metadata = {
@@ -28,7 +30,7 @@ export default function AboutPage() {
               <AnimatedHeading
                 as="h1"
                 onMount
-                className="mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-bone"
+                className="mt-4 font-sans-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-[-0.04em] text-bone font-semibold"
               >
                 <span className="split-line">
                   <span className="word inline-block">An engineer</span>
@@ -121,6 +123,21 @@ export default function AboutPage() {
                   {p}
                 </p>
               ))}
+              {/* Workspace image */}
+              <div className="pt-6">
+                <RevealImage
+                  src="/images/misc/workspace-2.jpg"
+                  alt="Aarav's workspace — where the engineering happens"
+                  width={1200}
+                  height={700}
+                  direction="up"
+                  className="aspect-[16/9] w-full rounded-2xl border border-border"
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                />
+                <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  The desk — Bengaluru, 2026
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -192,16 +209,7 @@ export default function AboutPage() {
               </>
             }
           />
-          <div className="flex flex-wrap gap-2">
-            {ABOUT.stack.map((s) => (
-              <span
-                key={s}
-                className="rounded-full border border-border px-5 py-2.5 text-base text-bone hover:border-emerald/60 hover:text-emerald transition-colors"
-              >
-                {s}
-              </span>
-            ))}
-          </div>
+          <StackGrid />
         </div>
       </section>
 
@@ -270,7 +278,7 @@ export default function AboutPage() {
           </span>
           <AnimatedHeading
             as="h2"
-            className="font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-bone"
+            className="font-sans-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-[-0.04em] text-bone font-semibold"
           >
             <span className="split-line">
               <span className="word inline-block">See the</span>{" "}

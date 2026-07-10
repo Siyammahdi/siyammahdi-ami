@@ -9,6 +9,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ABOUT, PROFILE } from "@/lib/data/portfolio";
 import AnimatedHeading from "../animated-heading";
 import Magnetic from "../magnetic";
+import TechIcon from "../tech-icon";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -66,7 +67,7 @@ export default function AboutTeaser() {
             </span>
             <AnimatedHeading
               as="h2"
-              className="mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-bone"
+              className="mt-4 font-sans-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-[-0.04em] text-bone font-semibold"
             >
               <span className="split-line">
                 <span className="word inline-block">An engineer</span>
@@ -142,8 +143,9 @@ export default function AboutTeaser() {
             {ABOUT.stack.map((s) => (
               <span
                 key={s}
-                className="about-pill rounded-full border border-border px-4 py-2 text-sm text-bone hover:border-emerald/60 hover:text-emerald transition-colors"
+                className="about-pill inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-bone hover:border-emerald/60 hover:text-emerald transition-colors"
               >
+                <TechIcon name={s} className="h-4 w-4" />
                 {s}
               </span>
             ))}

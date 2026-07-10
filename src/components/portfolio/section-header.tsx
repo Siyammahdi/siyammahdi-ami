@@ -30,7 +30,7 @@ export default function SectionHeader({
         <span className="font-mono text-[11px] uppercase tracking-widest text-emerald">
           [ {num} ] {eyebrow}
         </span>
-        <AnimatedHeading className="mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-bone">
+        <AnimatedHeading className="mt-4 font-sans-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-[-0.04em] text-bone font-semibold">
           {heading}
         </AnimatedHeading>
       </div>

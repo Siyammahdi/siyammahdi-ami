@@ -87,7 +87,7 @@ export default function Footer() {
           </span>
           <AnimatedHeading
             as="h2"
-            className="mt-4 font-display text-5xl md:text-7xl lg:text-9xl leading-[0.9] tracking-tight text-bone"
+            className="mt-4 font-sans-display text-5xl md:text-7xl lg:text-9xl leading-[0.9] tracking-[-0.04em] text-bone font-semibold"
           >
             <span className="split-line">
               <span className="footer-word inline-block">Let's build</span>

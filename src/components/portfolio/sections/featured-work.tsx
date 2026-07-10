@@ -9,6 +9,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/lib/data/portfolio";
 import Magnetic from "../magnetic";
 import RevealImage from "../reveal-image";
+import ProjectLinks from "../project-links";
 import SectionHeader from "../section-header";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -18,7 +19,7 @@ export default function FeaturedWork() {
 
   useGSAP(
     () => {
-      gsap.from(".featured-card", {
+      gsap.from(".featured-row", {
         y: 60,
         opacity: 0,
         duration: 0.8,
@@ -28,6 +29,37 @@ export default function FeaturedWork() {
           trigger: ".featured-list",
           start: "top 80%",
         },
+      });
+
+      // Animate the thumbnail clip reveals
+      gsap.utils.toArray<HTMLElement>(".featured-row").forEach((row) => {
+        const clip = row.querySelector(".thumb-clip");
+        const img = row.querySelector(".thumb-img");
+        if (!clip || !img) return;
+        gsap.set(clip, { scaleX: 1, transformOrigin: "left" });
+        gsap.set(img, { scale: 1.3 });
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: row,
+              start: "top 80%",
+            },
+          })
+          .to(clip, {
+            scaleX: 0,
+            transformOrigin: "right",
+            duration: 1,
+            ease: "power4.inOut",
+          })
+          .to(
+            img,
+            {
+              scale: 1,
+              duration: 1.4,
+              ease: "power3.out",
+            },
+            0
+          );
       });
     },
     { scope: rootRef }
@@ -47,7 +79,7 @@ export default function FeaturedWork() {
                 <span className="word inline-block">A small set of</span>
               </span>
               <span className="split-line">
-                <span className="word inline-block italic text-emerald">
+                <span className="word inline-block italic font-display font-normal text-emerald">
                   shipped
                 </span>{" "}
                 <span className="word inline-block">products.</span>
@@ -62,67 +94,79 @@ export default function FeaturedWork() {
           }
         />
 
-        <div className="featured-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="featured-list">
           {featured.map((p) => (
             <Link
               key={p.id}
               href={`/work/${p.slug}`}
-              className="featured-card group relative flex flex-col border border-border bg-card overflow-hidden hover:border-emerald/40 transition-colors duration-500"
+              className="featured-row group block border-t border-border py-8 lg:py-10 hover:bg-card/30 transition-colors duration-500 -mx-6 lg:-mx-10 px-6 lg:px-10"
             >
-              {/* Thumbnail */}
-              <div className="relative aspect-[16/11] overflow-hidden">
-                <RevealImage
-                  src={p.thumbnail}
-                  alt={p.name}
-                  width={640}
-                  height={440}
-                  direction="up"
-                  className="absolute inset-0"
-                  imageClassName="group-hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-                {/* Overlay info */}
-                <div className="absolute top-4 left-4 flex items-center gap-2 z-10">
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-bone bg-ink/60 backdrop-blur-sm px-3 py-1.5 rounded-full">
-                    {p.index} / {p.category}
-                  </span>
+              <div className="mx-auto max-w-[1600px] w-full grid grid-cols-12 gap-4 lg:gap-8 items-center">
+                {/* Index */}
+                <div className="col-span-2 lg:col-span-1 font-mono text-sm text-emerald">
+                  {p.index}
                 </div>
-                <div className="absolute bottom-4 right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-emerald text-ink">
-                    <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition-transform duration-500" />
-                  </span>
-                </div>
-              </div>
 
-              {/* Body */}
-              <div className="flex flex-col flex-1 p-6">
-                <div className="flex items-baseline justify-between mb-2">
-                  <h3 className="font-display text-2xl text-bone group-hover:text-emerald transition-colors duration-500">
-                    {p.name}
-                  </h3>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                    {p.year}
-                  </span>
-                </div>
-                <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-4">
-                  {p.summary}
-                </p>
-                {/* Mini metrics */}
-                <div className="flex items-center gap-4 pt-4 border-t border-border">
-                  {p.metrics.slice(0, 2).map((m) => (
-                    <div key={m.k}>
-                      <span className="font-display text-base text-emerald">
-                        {m.v}
-                      </span>
-                      <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground ml-1.5">
-                        {m.k}
+                {/* Thumbnail with clip reveal */}
+                <div className="col-span-10 lg:col-span-4">
+                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-border">
+                    <div className="thumb-img absolute inset-0">
+                      <img
+                        src={p.thumbnail}
+                        alt={p.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </div>
+                    <div
+                      className="thumb-clip absolute inset-0 z-10"
+                      style={{ background: "var(--emerald)" }}
+                    />
+                    {/* Overlay on hover */}
+                    <div className="absolute inset-0 bg-ink/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20 flex items-center justify-center">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald text-ink">
+                        <ArrowUpRight className="h-5 w-5 group-hover:rotate-45 transition-transform duration-500" />
                       </span>
                     </div>
-                  ))}
+                  </div>
+                </div>
+
+                {/* Name + summary */}
+                <div className="col-span-12 lg:col-span-4">
+                  <h3 className="font-sans-display text-2xl lg:text-3xl text-bone group-hover:text-emerald transition-colors duration-500 font-semibold tracking-[-0.03em]">
+                    {p.name}
+                  </h3>
+                  <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                    {p.category} · {p.year}
+                  </p>
+                  <p className="mt-3 text-muted-foreground leading-relaxed text-sm lg:text-base max-w-xl">
+                    {p.summary}
+                  </p>
+                </div>
+
+                {/* Metrics + links */}
+                <div className="col-span-12 lg:col-span-3 flex flex-col lg:items-end gap-4">
+                  <div className="flex gap-6">
+                    {p.metrics.slice(0, 2).map((m) => (
+                      <div key={m.k} className="lg:text-right">
+                        <div className="font-sans-display text-lg lg:text-xl text-emerald font-semibold tabular-nums">
+                          {m.v}
+                        </div>
+                        <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                          {m.k}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <ProjectLinks
+                    githubUrl={p.githubUrl}
+                    liveUrl={p.liveUrl}
+                    variant="row"
+                  />
                 </div>
               </div>
             </Link>
           ))}
+          <div className="border-t border-border" />
         </div>
 
         <div className="mt-10 flex justify-end">

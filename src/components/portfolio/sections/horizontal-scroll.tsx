@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ABOUT } from "@/lib/data/portfolio";
+import TechIcon from "../tech-icon";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -65,8 +66,14 @@ export default function HorizontalScroll() {
         const track = trackRef.current;
         if (!track) return;
 
+        // Calculate the full distance the track needs to travel
         const totalWidth = track.scrollWidth;
         const distance = Math.max(0, totalWidth - window.innerWidth);
+
+        // Add generous extra scroll distance so all cards are fully visible
+        // before the pin releases. This prevents the "scrolling down before
+        // finishing" issue.
+        const scrollDistance = distance + window.innerWidth;
 
         const hScroll = gsap.to(track, {
           x: -distance,
@@ -74,9 +81,10 @@ export default function HorizontalScroll() {
           scrollTrigger: {
             trigger: rootRef.current,
             start: "top top",
-            end: () => `+=${distance + 300}`,
+            end: () => `+=${scrollDistance}`,
             scrub: 1,
             pin: true,
+            anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               const el = document.querySelector(".hscroll-progress");
@@ -109,7 +117,7 @@ export default function HorizontalScroll() {
             <span className="font-mono text-[11px] uppercase tracking-widest text-emerald">
               [ 03 ] Capabilities
             </span>
-            <h2 className="hscroll-headline mt-4 font-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-bone">
+            <h2 className="hscroll-headline mt-4 font-sans-display text-5xl md:text-7xl lg:text-8xl leading-[0.95] tracking-[-0.04em] text-bone font-semibold">
               <span className="split-line">
                 <span className="word inline-block">What I</span>{" "}
                 <span className="word inline-block italic text-emerald">
@@ -152,7 +160,7 @@ export default function HorizontalScroll() {
                   Capability
                 </span>
               </div>
-              <h3 className="font-display text-3xl lg:text-4xl text-bone mb-4 group-hover:text-emerald transition-colors duration-500">
+              <h3 className="font-sans-display text-3xl lg:text-4xl text-bone mb-4 group-hover:text-emerald transition-colors duration-500 font-semibold tracking-[-0.03em]">
                 {item.title}
               </h3>
               <p className="text-muted-foreground leading-relaxed mb-8 flex-1">
@@ -162,8 +170,9 @@ export default function HorizontalScroll() {
                 {item.tags.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground group-hover:border-bone/30 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground group-hover:border-bone/30 transition-colors"
                   >
+                    <TechIcon name={t} className="h-3.5 w-3.5" />
                     {t}
                   </span>
                 ))}

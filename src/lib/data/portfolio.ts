@@ -114,7 +114,9 @@ export const PROJECTS = [
     role: "Lead Engineer",
     duration: "Jan 2024 — Present",
     client: "Halcyon (full-time)",
-    accent: "#10b981",
+    githubUrl: "https://github.com",
+    liveUrl: "https://halcyon.example.com",
+    accent: "#d4ff3f",
     thumbnail: "/images/projects/halcyon-thumb.jpg",
     heroImage: "/images/projects/halcyon-1.jpg",
     galleryImages: [
@@ -155,7 +157,9 @@ export const PROJECTS = [
     role: "Full-stack & Motion",
     duration: "Aug 2023 — Mar 2024",
     client: "Atlas Apparel (contract)",
-    accent: "#f0a868",
+    githubUrl: "https://github.com",
+    liveUrl: "https://atlas.example.com",
+    accent: "#e8945a",
     thumbnail: "/images/projects/atlas-thumb.jpg",
     heroImage: "/images/projects/atlas-1.jpg",
     galleryImages: [
@@ -196,7 +200,9 @@ export const PROJECTS = [
     role: "Founding Engineer",
     duration: "Mar 2024 — Present",
     client: "Verse Studio (founding)",
-    accent: "#10b981",
+    githubUrl: "https://github.com",
+    liveUrl: "https://verse.example.com",
+    accent: "#d4ff3f",
     thumbnail: "/images/projects/verse-thumb.jpg",
     heroImage: "/images/projects/verse-thumb.jpg",
     galleryImages: [
@@ -237,7 +243,9 @@ export const PROJECTS = [
     role: "Tech Lead",
     duration: "Jan 2022 — Dec 2023",
     client: "Northwind Labs (full-time)",
-    accent: "#f0a868",
+    githubUrl: "https://github.com",
+    liveUrl: "https://loom.example.com",
+    accent: "#e8945a",
     thumbnail: "/images/projects/loom-thumb.jpg",
     heroImage: "/images/projects/loom-1.jpg",
     galleryImages: [

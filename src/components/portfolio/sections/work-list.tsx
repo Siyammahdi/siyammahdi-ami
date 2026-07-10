@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/lib/data/portfolio";
 import RevealImage from "../reveal-image";
+import ProjectLinks from "../project-links";
 import Magnetic from "../magnetic";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -106,8 +107,13 @@ export default function WorkList() {
               </div>
             </div>
 
-            {/* Arrow */}
-            <div className="col-span-12 lg:col-span-1 flex lg:justify-end">
+            {/* Arrow + Links */}
+            <div className="col-span-12 lg:col-span-1 flex flex-col lg:items-end gap-3">
+              <ProjectLinks
+                githubUrl={p.githubUrl}
+                liveUrl={p.liveUrl}
+                variant="row"
+              />
               <Magnetic strength={0.5}>
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-bone group-hover:bg-emerald group-hover:text-ink group-hover:border-emerald transition-all duration-500">
                   <ArrowUpRight className="h-4 w-4 group-hover:rotate-45 transition-transform duration-500" />

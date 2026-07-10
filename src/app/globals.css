@@ -10,7 +10,7 @@
   --color-ink: var(--ink);
   --color-emerald: var(--emerald);
   --color-amber: var(--amber);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-fraunces);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -49,72 +49,72 @@
 }
 
 :root {
-  /* Emerald Noir — premium dark portfolio palette */
+  /* Editorial Noir — premium dark portfolio palette */
   --radius: 0.5rem;
 
   /* Base surfaces */
-  --ink: #0a0f0d;
-  --bone: #f0ede4;
+  --ink: #0a0a0a;
+  --bone: #f3efe4;
 
   /* Accents */
-  --emerald: #10b981;
-  --emerald-bright: #34d399;
-  --emerald-deep: #059669;
-  --amber: #f0a868;
+  --emerald: #d4ff3f;
+  --emerald-bright: #e0ff66;
+  --emerald-deep: #b8e600;
+  --amber: #e8945a;
 
   /* Shadcn semantic */
-  --background: #0a0f0d;
-  --foreground: #f0ede4;
-  --card: #111815;
-  --card-foreground: #f0ede4;
-  --popover: #111815;
-  --popover-foreground: #f0ede4;
-  --primary: #10b981;
-  --primary-foreground: #0a0f0d;
-  --secondary: #182320;
-  --secondary-foreground: #f0ede4;
-  --muted: #182320;
-  --muted-foreground: #8a9690;
-  --accent: #f0a868;
-  --accent-foreground: #0a0f0d;
+  --background: #0a0a0a;
+  --foreground: #f3efe4;
+  --card: #131313;
+  --card-foreground: #f3efe4;
+  --popover: #131313;
+  --popover-foreground: #f3efe4;
+  --primary: #d4ff3f;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1c1c1c;
+  --secondary-foreground: #f3efe4;
+  --muted: #1c1c1c;
+  --muted-foreground: #8a8a82;
+  --accent: #e8945a;
+  --accent-foreground: #0a0a0a;
   --destructive: #ff5a4a;
-  --border: #1e2b26;
-  --input: #182320;
-  --ring: #10b981;
-  --chart-1: #10b981;
-  --chart-2: #f0a868;
-  --chart-3: #8a9690;
-  --chart-4: #f0ede4;
-  --chart-5: #4a5a54;
-  --sidebar: #0a0f0d;
-  --sidebar-foreground: #f0ede4;
-  --sidebar-primary: #10b981;
-  --sidebar-primary-foreground: #0a0f0d;
-  --sidebar-accent: #182320;
-  --sidebar-accent-foreground: #f0ede4;
-  --sidebar-border: #1e2b26;
-  --sidebar-ring: #10b981;
+  --border: #262626;
+  --input: #1c1c1c;
+  --ring: #d4ff3f;
+  --chart-1: #d4ff3f;
+  --chart-2: #e8945a;
+  --chart-3: #8a8a82;
+  --chart-4: #f3efe4;
+  --chart-5: #5a5a52;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #f3efe4;
+  --sidebar-primary: #d4ff3f;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #1c1c1c;
+  --sidebar-accent-foreground: #f3efe4;
+  --sidebar-border: #262626;
+  --sidebar-ring: #d4ff3f;
 }
 
 .dark {
-  --background: #0a0f0d;
-  --foreground: #f0ede4;
-  --card: #111815;
-  --card-foreground: #f0ede4;
-  --popover: #111815;
-  --popover-foreground: #f0ede4;
-  --primary: #10b981;
-  --primary-foreground: #0a0f0d;
-  --secondary: #182320;
-  --secondary-foreground: #f0ede4;
-  --muted: #182320;
-  --muted-foreground: #8a9690;
-  --accent: #f0a868;
-  --accent-foreground: #0a0f0d;
+  --background: #0a0a0a;
+  --foreground: #f3efe4;
+  --card: #131313;
+  --card-foreground: #f3efe4;
+  --popover: #131313;
+  --popover-foreground: #f3efe4;
+  --primary: #d4ff3f;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1c1c1c;
+  --secondary-foreground: #f3efe4;
+  --muted: #1c1c1c;
+  --muted-foreground: #8a8a82;
+  --accent: #e8945a;
+  --accent-foreground: #0a0a0a;
   --destructive: #ff5a4a;
-  --border: #1e2b26;
-  --input: #182320;
-  --ring: #10b981;
+  --border: #262626;
+  --input: #1c1c1c;
+  --ring: #d4ff3f;
 }
 
 @layer base {
@@ -129,7 +129,8 @@
     @apply bg-background text-foreground;
     background-color: var(--ink);
     color: var(--bone);
-    font-feature-settings: "ss01", "ss02", "cv01", "cv03";
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv11";
     overflow-x: hidden;
   }
   ::selection {
@@ -147,11 +148,11 @@
   background: var(--ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a3a33;
+  background: #2a2a2a;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--emerald-deep);
+  background: #3a3a3a;
 }
 
 /* ---------- Custom cursor ---------- */
@@ -193,10 +194,16 @@
 .font-display {
   font-family: var(--font-fraunces), Georgia, serif;
   font-optical-sizing: auto;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 .font-mono {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+/* Sans display for headings that should use Inter (smart, modern) */
+.font-sans-display {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 
 .text-balance {

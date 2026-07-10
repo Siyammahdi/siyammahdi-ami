@@ -138,10 +138,10 @@ export default function Hero() {
         {/* Headline + Image grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-8">
-            <h1 className="font-display text-[14vw] sm:text-[12vw] lg:text-[8.5vw] leading-[0.9] tracking-[-0.03em] text-bone">
+            <h1 className="font-sans-display text-[13vw] sm:text-[11vw] lg:text-[8vw] leading-[0.92] tracking-[-0.04em] text-bone font-semibold">
               <span className="hero-line split-line">
-                <span className="word inline-block mr-[0.18em]">{PROFILE.firstName}</span>
-                <span className="word inline-block italic text-emerald">{PROFILE.lastName}</span>
+                <span className="word inline-block mr-[0.15em]">{PROFILE.firstName}</span>
+                <span className="word inline-block italic font-display font-normal text-emerald">{PROFILE.lastName}</span>
               </span>
               <span className="hero-line split-line">
                 <span className="word inline-block">builds</span>{" "}
@@ -149,7 +149,7 @@ export default function Hero() {
               </span>
               <span className="hero-line split-line">
                 <span className="word inline-block">considered</span>{" "}
-                <span className="word inline-block italic text-amber">software.</span>
+                <span className="word inline-block italic font-display font-normal text-amber">software.</span>
               </span>
             </h1>
           </div>
@@ -314,7 +314,7 @@ function StatCard({
 
   return (
     <div ref={ref} className="hero-stat">
-      <div className="font-display text-4xl lg:text-5xl text-bone tabular-nums">
+      <div className="font-sans-display text-4xl lg:text-5xl text-bone tabular-nums font-semibold tracking-[-0.02em]">
         <span className="stat-num">0{suffix}</span>
       </div>
       <div className="mt-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">

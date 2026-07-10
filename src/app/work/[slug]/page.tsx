@@ -55,7 +55,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               <AnimatedHeading
                 as="h1"
                 onMount
-                className="font-display text-5xl md:text-7xl lg:text-9xl leading-[0.92] tracking-tight text-bone"
+                className="font-sans-display text-5xl md:text-7xl lg:text-9xl leading-[0.92] tracking-[-0.04em] text-bone font-semibold"
               >
                 <span className="split-line">
                   <span className="word inline-block">

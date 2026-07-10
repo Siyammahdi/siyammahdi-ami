@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { NAV_LINKS, PROFILE } from "@/lib/data/portfolio";
 
 export default function Navbar() {
@@ -119,13 +119,25 @@ export default function Navbar() {
               <span>{time} IST</span>
             </div>
 
-            <Link
-              href="/contact"
-              className="nav-line-item hidden md:inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm hover:border-emerald/60 hover:text-emerald transition-colors"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald" />
-              Available
-            </Link>
+            {/* Not Available badge — expands on hover to show CTA */}
+            <div className="nav-line-item hidden md:block group relative">
+              <div className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm overflow-hidden transition-all duration-500 group-hover:border-amber/60 group-hover:pr-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-amber flex-shrink-0" />
+                <span className="text-muted-foreground whitespace-nowrap transition-all duration-500 group-hover:opacity-0 group-hover:translate-x-[-100%] absolute group-hover:static">
+                  Not available
+                </span>
+                <span className="hidden group-hover:flex items-center gap-2 whitespace-nowrap">
+                  <span className="text-bone">but open for discussion</span>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1 rounded-full bg-emerald text-ink px-3 py-0.5 text-xs font-medium hover:bg-bone transition-colors"
+                  >
+                    Let's talk
+                    <ArrowUpRight className="h-3 w-3" />
+                  </Link>
+                </span>
+              </div>
+            </div>
 
             <button
               onClick={() => setOpen(true)}

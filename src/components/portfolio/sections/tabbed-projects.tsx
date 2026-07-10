@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS, PROJECT_CATEGORIES } from "@/lib/data/portfolio";
 import RevealImage from "../reveal-image";
+import ProjectLinks from "../project-links";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -151,7 +152,7 @@ export default function TabbedProjects() {
                     {p.category}
                   </span>
                 </div>
-                <h3 className="font-display text-2xl text-bone mb-3 group-hover:text-emerald transition-colors duration-500">
+                <h3 className="font-sans-display text-2xl text-bone mb-3 group-hover:text-emerald transition-colors duration-500 font-semibold tracking-[-0.03em]">
                   {p.name}
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-4 line-clamp-2">
@@ -170,14 +171,21 @@ export default function TabbedProjects() {
                   ))}
                 </div>
 
-                {/* Footer */}
+                {/* Footer with role, links, and arrow */}
                 <div className="flex items-center justify-between pt-4 border-t border-border">
                   <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                     {p.role}
                   </span>
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border text-bone group-hover:bg-emerald group-hover:text-ink group-hover:border-emerald transition-all duration-500">
-                    <ArrowUpRight className="h-3.5 w-3.5 group-hover:rotate-45 transition-transform duration-500" />
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <ProjectLinks
+                      githubUrl={p.githubUrl}
+                      liveUrl={p.liveUrl}
+                      variant="card"
+                    />
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border text-bone group-hover:bg-emerald group-hover:text-ink group-hover:border-emerald transition-all duration-500">
+                      <ArrowUpRight className="h-3.5 w-3.5 group-hover:rotate-45 transition-transform duration-500" />
+                    </span>
+                  </div>
                 </div>
               </div>
             </Link>
