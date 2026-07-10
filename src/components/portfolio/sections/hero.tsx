@@ -6,28 +6,22 @@ import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowUpRight, Sparkles, Code2, Layers, Zap } from "lucide-react";
-import { PROFILE, ABOUT } from "@/lib/data/portfolio";
+import { ArrowDown, ArrowUpRight, Sparkles, Star, GitFork, Eye, Cpu } from "lucide-react";
+import { PROFILE } from "@/lib/data/portfolio";
 import Magnetic from "../magnetic";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const SERVICES = [
-  {
-    icon: Code2,
-    label: "Product Engineering",
-    desc: "End-to-end feature work — schema to scroll animation.",
-  },
-  {
-    icon: Layers,
-    label: "Design Systems",
-    desc: "Token-driven systems that scale across teams.",
-  },
-  {
-    icon: Zap,
-    label: "Motion & Interaction",
-    desc: "GSAP work that respects performance and story.",
-  },
+// Ghost cards for the vertical marquee — mini project/repo cards
+const GHOST_CARDS = [
+  { icon: Star, label: "Halcyon Analytics", meta: "2.4B events/day", value: "94ms" },
+  { icon: GitFork, label: "Verse Studio", meta: "Open source", value: "1.2k" },
+  { icon: Eye, label: "Atlas Commerce", meta: "Time on site", value: "+41%" },
+  { icon: Cpu, label: "Loom OS", meta: "Deploy time", value: "-82%" },
+  { icon: Star, label: "Perf Toolkit", meta: "Lighthouse avg", value: "98" },
+  { icon: GitFork, label: "Motion System", meta: "GitHub stars", value: "4.8k" },
+  { icon: Eye, label: "Design System", meta: "Adopted by", value: "6 teams" },
+  { icon: Cpu, label: "Edge Renderer", meta: "p95 render", value: "94ms" },
 ];
 
 export default function Hero() {
@@ -55,80 +49,46 @@ export default function Hero() {
         )
         .from(
           ".hero-subtitle",
-          {
-            y: 20,
-            opacity: 0,
-            duration: 0.7,
-            ease: "power3.out",
-          },
+          { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" },
           0.6
         )
         .from(
           ".hero-cta",
-          {
-            y: 20,
-            opacity: 0,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: "power3.out",
-          },
+          { y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: "power3.out" },
           0.8
         )
         .from(
           ".hero-stat",
-          {
-            y: 24,
-            opacity: 0,
-            duration: 0.5,
-            stagger: 0.1,
-            ease: "power3.out",
-          },
+          { y: 24, opacity: 0, duration: 0.5, stagger: 0.1, ease: "power3.out" },
           1
         )
         .from(
-          ".hero-image-wrap",
-          {
-            scale: 0.95,
-            opacity: 0,
-            duration: 1,
-            ease: "power3.out",
-          },
+          ".hero-headshot",
+          { scale: 0.9, opacity: 0, duration: 1.2, ease: "power3.out" },
           0.3
         )
         .from(
-          ".hero-service-card",
-          {
-            x: 40,
-            opacity: 0,
-            duration: 0.8,
-            ease: "power3.out",
-          },
+          ".hero-marquee-col",
+          { x: 40, opacity: 0, duration: 0.8, ease: "power3.out" },
           0.8
         )
         .from(
           ".hero-footer",
-          {
-            opacity: 0,
-            duration: 0.5,
-            ease: "power2.out",
-          },
+          { opacity: 0, duration: 0.5, ease: "power2.out" },
           1.3
         );
 
-      // Parallax on scroll
-      gsap.to(".hero-image-wrap", {
-        yPercent: -8,
+      // Vertical marquee — scrolls infinitely
+      gsap.to(".hero-vmarquee-track", {
+        yPercent: -50,
+        duration: 20,
+        repeat: -1,
         ease: "none",
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 1,
-        },
       });
 
-      gsap.to(".hero-service-card", {
-        yPercent: -12,
+      // Parallax on scroll
+      gsap.to(".hero-headshot", {
+        yPercent: -8,
         ease: "none",
         scrollTrigger: {
           trigger: rootRef.current,
@@ -158,13 +118,13 @@ export default function Hero() {
       />
 
       {/* Glow orbs */}
-      <div className="pointer-events-none absolute -top-40 -right-20 h-[500px] w-[500px] rounded-full bg-emerald/[0.06] blur-[140px]" />
-      <div className="pointer-events-none absolute bottom-0 -left-20 h-[400px] w-[400px] rounded-full bg-amber/[0.04] blur-[120px]" />
+      <div className="pointer-events-none absolute -top-40 left-1/3 h-[500px] w-[500px] rounded-full bg-emerald/[0.06] blur-[140px]" />
+      <div className="pointer-events-none absolute bottom-0 -right-20 h-[400px] w-[400px] rounded-full bg-amber/[0.04] blur-[120px]" />
 
-      {/* Main 2-column grid */}
-      <div className="relative mx-auto max-w-[1600px] w-full flex-1 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-        {/* LEFT COLUMN: headline → subtitle → CTAs → stats */}
-        <div className="flex flex-col justify-center order-2 lg:order-1">
+      {/* Main 3-column grid: left | center (headshot) | right (marquee) */}
+      <div className="relative mx-auto max-w-[1600px] w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+        {/* LEFT COLUMN (5/12): headline → subtitle → CTAs → stats */}
+        <div className="lg:col-span-5 flex flex-col justify-center">
           {/* Role label */}
           <div className="hero-role inline-flex items-center gap-2 mb-5">
             <Sparkles className="h-3.5 w-3.5 text-emerald" />
@@ -174,7 +134,7 @@ export default function Hero() {
           </div>
 
           {/* Headline */}
-          <h1 className="font-sans-display text-[14vw] sm:text-[11vw] lg:text-[6vw] leading-[0.92] tracking-[-0.045em] text-bone font-semibold">
+          <h1 className="font-sans-display text-[13vw] sm:text-[10vw] lg:text-[4.5vw] leading-[0.92] tracking-[-0.045em] text-bone font-semibold">
             <span className="hero-line split-line">
               <span className="word inline-block mr-[0.12em]">{PROFILE.firstName}</span>
               <span className="word inline-block italic font-display font-normal text-emerald">
@@ -190,12 +150,12 @@ export default function Hero() {
           </h1>
 
           {/* Subtitle */}
-          <p className="hero-subtitle mt-6 max-w-lg text-base lg:text-lg text-muted-foreground leading-relaxed text-balance">
+          <p className="hero-subtitle mt-5 max-w-md text-base lg:text-lg text-muted-foreground leading-relaxed text-balance">
             {PROFILE.longTagline}
           </p>
 
           {/* CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <div className="hero-cta">
               <Magnetic strength={0.4}>
                 <Link
@@ -221,95 +181,104 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Stats row at bottom of left column */}
-          <div className="mt-10 lg:mt-14 grid grid-cols-2 gap-6 lg:gap-10 max-w-md">
+          {/* Stats */}
+          <div className="mt-8 lg:mt-10 grid grid-cols-2 gap-6 max-w-md">
             {PROFILE.stats.slice(0, 2).map((s) => (
               <StatCard key={s.label} {...s} />
             ))}
           </div>
         </div>
 
-        {/* RIGHT COLUMN: image with floating service card */}
-        <div className="relative order-1 lg:order-2 h-[420px] sm:h-[500px] lg:h-[600px]">
-          {/* Image container */}
-          <div className="hero-image-wrap absolute inset-0 rounded-2xl overflow-hidden border border-border">
+        {/* CENTER COLUMN (4/12): headshot image */}
+        <div className="lg:col-span-4 relative flex items-center justify-center min-h-[400px] lg:min-h-[600px]">
+          {/* Glow behind headshot */}
+          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[300px] w-[300px] rounded-full bg-emerald/[0.08] blur-[100px]" />
+
+          {/* Headshot with mask blend — fades edges into background */}
+          <div className="hero-headshot relative w-full max-w-[320px] lg:max-w-[380px] aspect-[3/4]">
             <Image
-              src="/images/misc/workspace.jpg"
-              alt="Aarav's workspace — where the engineering happens"
+              src="/images/misc/headshot-generated.png"
+              alt={`${PROFILE.name} — ${PROFILE.role}`}
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              sizes="(max-width: 1024px) 80vw, 30vw"
+              className="object-cover object-top"
+              style={{
+                maskImage:
+                  "radial-gradient(ellipse 80% 90% at 50% 40%, black 50%, transparent 85%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 80% 90% at 50% 40%, black 50%, transparent 85%)",
+              }}
             />
-            {/* Gradient overlay for depth */}
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
-
-            {/* Top-left badge on image */}
-            <div className="absolute top-5 left-5 inline-flex items-center gap-2 rounded-full bg-ink/60 backdrop-blur-md border border-border px-3.5 py-2">
-              <span className="h-2 w-2 rounded-full bg-emerald animate-pulse" />
-              <span className="font-mono text-[10px] uppercase tracking-widest text-bone">
-                Currently building
-              </span>
-            </div>
-
-            {/* Bottom-left name plate on image */}
-            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
-              <div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-bone/60 mb-1">
-                  Based in
-                </div>
-                <div className="font-display text-xl text-bone">
-                  {PROFILE.location}
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="font-mono text-[10px] uppercase tracking-widest text-bone/60 mb-1">
-                  Est.
-                </div>
-                <div className="font-display text-xl text-emerald">2018</div>
-              </div>
-            </div>
           </div>
 
-          {/* Floating service card — sibling of image, positioned to overlap */}
-          <div className="hero-service-card absolute bottom-4 -left-4 lg:-left-8 w-[240px] lg:w-[280px] rounded-2xl border border-border bg-card/95 backdrop-blur-xl overflow-hidden shadow-2xl shadow-emerald/[0.05] z-20">
-            {/* Card header */}
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-ink/40">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-bone">
-                What I do
-              </span>
-              <span className="h-2 w-2 rounded-full bg-emerald animate-pulse" />
-            </div>
-            {/* Card body — 3 services */}
-            <div className="divide-y divide-border">
-              {SERVICES.map((s) => {
-                const Icon = s.icon;
-                return (
-                  <div
-                    key={s.label}
-                    className="flex items-start gap-2.5 px-4 py-2.5 hover:bg-ink/40 transition-colors"
-                  >
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-emerald/10 border border-emerald/20 text-emerald flex-shrink-0 mt-0.5">
-                      <Icon className="h-3.5 w-3.5" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="font-mono text-[9px] uppercase tracking-widest text-emerald mb-0.5">
-                        {s.label}
-                      </div>
-                      <div className="text-[10px] text-muted-foreground leading-snug line-clamp-1">
-                        {s.desc}
-                      </div>
+          {/* Floating badge on headshot */}
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 lg:bottom-12 inline-flex items-center gap-2 rounded-full bg-card/80 backdrop-blur-md border border-border px-4 py-2 z-10">
+            <span className="h-2 w-2 rounded-full bg-emerald animate-pulse" />
+            <span className="font-mono text-[10px] uppercase tracking-widest text-bone">
+              Available for work
+            </span>
+          </div>
+        </div>
+
+        {/* RIGHT COLUMN (3/12): vertical marquee of ghost cards with masked edges */}
+        <div className="hero-marquee-col lg:col-span-3 relative h-[500px] lg:h-[640px] overflow-hidden">
+          {/* Top fade mask */}
+          <div
+            className="absolute top-0 left-0 right-0 h-24 z-10 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(to bottom, var(--ink) 0%, transparent 100%)",
+            }}
+          />
+          {/* Bottom fade mask */}
+          <div
+            className="absolute bottom-0 left-0 right-0 h-24 z-10 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(to top, var(--ink) 0%, transparent 100%)",
+            }}
+          />
+
+          {/* Marquee label */}
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20">
+            <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
+              Live activity
+            </span>
+          </div>
+
+          {/* Vertical marquee track */}
+          <div className="hero-vmarquee-track flex flex-col gap-3 px-2">
+            {[...GHOST_CARDS, ...GHOST_CARDS].map((card, i) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={i}
+                  className="ghost-card flex items-center gap-3 rounded-xl border border-border bg-card/50 backdrop-blur-sm px-3.5 py-3 hover:border-emerald/30 transition-colors"
+                >
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald/10 border border-emerald/20 text-emerald flex-shrink-0">
+                    <Icon className="h-3.5 w-3.5" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs text-bone truncate font-medium">
+                      {card.label}
+                    </div>
+                    <div className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground truncate">
+                      {card.meta}
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                  <div className="font-sans-display text-sm text-emerald font-semibold tabular-nums flex-shrink-0">
+                    {card.value}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
 
       {/* Bottom footer row */}
-      <div className="relative mx-auto max-w-[1600px] w-full mt-12 lg:mt-16">
+      <div className="relative mx-auto max-w-[1600px] w-full mt-8 lg:mt-12">
         <div className="section-line mb-5" />
         <div className="hero-footer flex items-center justify-between">
           <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground flex items-center gap-2">
