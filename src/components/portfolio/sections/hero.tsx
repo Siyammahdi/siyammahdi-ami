@@ -180,10 +180,10 @@ export default function Hero() {
       <div className="pointer-events-none absolute -top-40 left-1/3 h-[500px] w-[500px] rounded-full bg-emerald/[0.06] blur-[140px]" />
       <div className="pointer-events-none absolute bottom-0 -right-20 h-[400px] w-[400px] rounded-full bg-amber/[0.04] blur-[120px]" />
 
-      {/* Main 3-column grid: left | center (headshot) | right (marquee) */}
-      <div className="relative mx-auto max-w-[1600px] w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-stretch">
-        {/* LEFT COLUMN (5/12): headline → subtitle → CTAs → stats */}
-        <div className="lg:col-span-5 flex flex-col justify-center">
+      {/* Main 3-column grid: equal width (4/4/4) — left | center (headshot) | right (marquee) */}
+      <div className="relative mx-auto max-w-[1600px] w-full flex-1 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-4 items-stretch">
+        {/* LEFT COLUMN (1/3): headline → subtitle → CTAs → stats */}
+        <div className="flex flex-col justify-center">
           {/* Role label */}
           <div className="hero-role inline-flex items-center gap-2 mb-5">
             <Sparkles className="h-3.5 w-3.5 text-emerald" />
@@ -248,19 +248,19 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* CENTER COLUMN (4/12): headshot image — centered horizontally, anchored to bottom */}
-        <div className="lg:col-span-4 relative flex justify-center min-h-[400px] lg:min-h-[600px] items-end">
+        {/* CENTER COLUMN (1/3): headshot image — centered horizontally, anchored to bottom */}
+        <div className="relative flex justify-center min-h-[400px] lg:min-h-[600px] items-end">
           {/* Glow behind headshot */}
           <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[400px] w-[300px] rounded-full bg-emerald/[0.1] blur-[100px]" />
 
           {/* Headshot — anchored to bottom, mask blends edges into background */}
-          <div className="hero-headshot relative w-full max-w-[340px] lg:max-w-[400px] h-[400px] lg:h-[580px]">
+          <div className="hero-headshot relative w-full max-w-[340px] lg:max-w-[380px] h-[400px] lg:h-[560px]">
             <Image
               src="/images/misc/headshot-generated.png"
               alt={`${PROFILE.name} — ${PROFILE.role}`}
               fill
               priority
-              sizes="(max-width: 1024px) 80vw, 30vw"
+              sizes="(max-width: 1024px) 80vw, 33vw"
               className="object-cover object-top"
               style={{
                 maskImage:
@@ -273,17 +273,24 @@ export default function Hero() {
             />
           </div>
 
-          {/* Floating badge — positioned at the bottom center over the headshot */}
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-card/80 backdrop-blur-md border border-border px-4 py-2 z-10">
-            <span className="h-2 w-2 rounded-full bg-emerald animate-pulse" />
-            <span className="font-mono text-[10px] uppercase tracking-widest text-bone">
-              Available for work
-            </span>
+          {/* Currently building card — positioned at bottom center over the headshot */}
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 w-[200px] rounded-xl bg-card/90 backdrop-blur-md border border-border px-4 py-2.5 shadow-lg">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2 w-2 rounded-full bg-emerald animate-pulse flex-shrink-0" />
+              <div className="min-w-0">
+                <div className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground leading-none mb-1">
+                  Currently
+                </div>
+                <div className="text-xs text-emerald font-medium leading-none truncate">
+                  Building @ Verse Studio
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* RIGHT COLUMN (3/12): vertical marquee with CSS mask (no overlay) */}
-        <div className="hero-marquee-col lg:col-span-3 relative h-[520px] lg:h-[640px] overflow-hidden">
+        {/* RIGHT COLUMN (1/3): vertical marquee with CSS mask (no overlay) */}
+        <div className="hero-marquee-col relative h-[520px] lg:h-[640px] overflow-hidden">
           {/* CSS mask — fades top and bottom without solid color overlay */}
           <div
             className="absolute inset-0"

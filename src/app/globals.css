@@ -10,7 +10,7 @@
   --color-ink: var(--ink);
   --color-emerald: var(--emerald);
   --color-amber: var(--amber);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-jakarta);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-fraunces);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -129,7 +129,7 @@
     @apply bg-background text-foreground;
     background-color: var(--ink);
     color: var(--bone);
-    font-family: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-jakarta), system-ui, sans-serif;
     font-feature-settings: "ss01", "ss02", "cv01", "cv11";
     overflow-x: hidden;
   }
@@ -199,11 +199,11 @@
 .font-mono {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
-/* Sans display for headings that should use Inter (smart, modern) */
+/* Sans display for headings that should use Jakarta (smart, modern) */
 .font-sans-display {
-  font-family: var(--font-inter), system-ui, sans-serif;
-  letter-spacing: -0.03em;
-  font-weight: 600;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  letter-spacing: -0.035em;
+  font-weight: 700;
 }
 
 .text-balance {
