@@ -40,10 +40,11 @@ export default function Loader({ onDone }: { onDone: () => void }) {
   };
 
   useEffect(() => {
-    // If already seen, finish immediately (no animation)
+    // If already seen, finish immediately (no animation) — defer to avoid
+    // calling setState synchronously in the effect
     if (initialSeen) {
-      finish();
-      return;
+      const t = setTimeout(() => finish(), 0);
+      return () => clearTimeout(t);
     }
     sessionStorage.setItem("loader-seen-v6", "1");
 
@@ -52,8 +53,8 @@ export default function Loader({ onDone }: { onDone: () => void }) {
     const counter = counterRef.current;
     const bar = barRef.current;
     if (!root || !ring || !counter || !bar) {
-      finish();
-      return;
+      const t = setTimeout(() => finish(), 0);
+      return () => clearTimeout(t);
     }
 
     // Ring setup
@@ -206,7 +207,6 @@ export default function Loader({ onDone }: { onDone: () => void }) {
     return () => {
       tl.kill();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!visible) return null;
