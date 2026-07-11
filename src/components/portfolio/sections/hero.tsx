@@ -282,7 +282,7 @@ export default function Hero() {
                   Currently
                 </div>
                 <div className="text-xs text-emerald font-medium leading-none truncate">
-                  Building @ Verse Studio
+                  Building @ Techwitpro
                 </div>
               </div>
             </div>

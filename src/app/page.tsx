@@ -11,9 +11,18 @@ export default function HomePage() {
       <Hero />
       <Marquee
         items={[
-          "Engineer / Designer / Motion-tinkerer",
-          "Mentor / Writer",
-          "Available Q3 2026",
+          "Software Developer",
+          "Next.js",
+          "Modern Experience",
+          "Webflow",
+          "Engineering Mindset",
+          "TypeScript",
+          "Ai Driven",
+          "GSAP",
+          "Enthusiast",
+          "PostgreSQL",
+          "Ctrl C + V",
+          "Redis"
         ]}
         className="mt-20"
       />

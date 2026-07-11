@@ -33,11 +33,11 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "Aarav Mehta — Full-Stack Engineer & Interface Designer",
-    template: "%s · Aarav Mehta",
+    default: "Siyam Mahdi — Crafting Modern Experiences",
+    template: "%s · Siyam Mahdi",
   },
   description:
-    "Portfolio of Aarav Mehta — a full-stack engineer crafting performant, design-led web products with Next.js, TypeScript, and a love for motion.",
+    "Portfolio of Siyam Mahdi — a full-stack developer crafting performant, design-led web products with Next.js, TypeScript, and a love for motion.",
   keywords: [
     "Full-Stack Developer",
     "Next.js",
@@ -46,20 +46,20 @@ export const metadata: Metadata = {
     "Portfolio",
     "GSAP",
     "Interface Design",
-    "Aarav Mehta",
+    "Siyam Mahdi",
   ],
-  authors: [{ name: "Aarav Mehta" }],
-  metadataBase: new URL("https://aaravmehta.dev"),
+  authors: [{ name: "Siyam Mahdi" }],
+  metadataBase: new URL("https://siyammahdi.vercel.app"),
   openGraph: {
-    title: "Aarav Mehta — Full-Stack Engineer",
+    title: "Siyam Mahdi — Crafting Modern Experiences",
     description:
       "Crafting performant, design-led web products with Next.js, TypeScript, and motion.",
     type: "website",
-    siteName: "Aarav Mehta",
+    siteName: "Siyam Mahdi",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aarav Mehta — Full-Stack Engineer",
+    title: "Siyam Mahdi — Crafting Modern Experiences",
     description:
       "Crafting performant, design-led web products with Next.js, TypeScript, and motion.",
   },

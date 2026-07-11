@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUp, ArrowUpRight, Mail, Github, Linkedin, Twitter } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail, Github, Linkedin, Twitter, Facebook } from "lucide-react";
 import { PROFILE, NAV_LINKS } from "@/lib/data/portfolio";
 import Magnetic from "./magnetic";
 import AnimatedHeading from "./animated-heading";
@@ -16,6 +16,7 @@ const SOCIAL_ICONS: Record<string, React.ElementType> = {
   GitHub: Github,
   LinkedIn: Linkedin,
   "X / Twitter": Twitter,
+  Facebook: Facebook,
 };
 
 export default function Footer() {

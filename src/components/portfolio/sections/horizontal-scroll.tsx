@@ -12,33 +12,33 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const HORIZONTAL_ITEMS = [
   {
     num: "01",
-    title: "Product Engineering",
-    desc: "End-to-end feature work — schema to scroll animation. I take ambiguous specs and ship cohesive, well-tested slices.",
-    tags: ["Next.js", "tRPC", "Prisma", "Edge"],
+    title: "Full-Stack Applications",
+    desc: "Building scalable web applications from frontend to backend with clean architecture, secure APIs, and modern databases.",
+    tags: ["Next.js", "Node.js", "PostgreSQL", "MongoDB"],
   },
   {
     num: "02",
-    title: "Design Systems",
-    desc: "Token-driven systems in Tailwind + Radix that scale across teams without bleeding personality out of the product.",
-    tags: ["Tailwind", "Radix UI", "Tokens", "Docs"],
+    title: "Interactive Experiences",
+    desc: "Creating premium websites with smooth animations, thoughtful interactions, and immersive scrolling experiences.",
+    tags: ["GSAP", "Webflow", "Lenis", "Framer Motion"],
   },
   {
     num: "03",
-    title: "Motion & Interaction",
-    desc: "GSAP / Framer Motion work that respects reduced-motion, performance budgets, and the underlying product story.",
-    tags: ["GSAP", "Lenis", "Framer Motion", "WebGL"],
+    title: "Modern Frontend",
+    desc: "Developing fast, responsive interfaces with reusable components, accessibility, and performance in mind.",
+    tags: ["React", "TypeScript", "Tailwind", "shadcn/ui"],
   },
   {
     num: "04",
-    title: "Performance Audits",
-    desc: "Lighthouse, RUM, and flamegraph-driven audits translated into a prioritised, shipped roadmap — not a 40-page deck.",
-    tags: ["Lighthouse", "RUM", "Flamegraphs", "Vitals"],
+    title: "Backend & APIs",
+    desc: "Designing scalable backend services, authentication flows, and database structures that power real-world applications.",
+    tags: ["Express", "Prisma", "Supabase", "REST API"],
   },
   {
     num: "05",
-    title: "Technical Leadership",
-    desc: "Hiring, mentoring, and architecture decisions for small senior teams that need to move fast without breaking trust.",
-    tags: ["Hiring", "Mentoring", "Architecture", "RFCs"],
+    title: "Optimization",
+    desc: "Improving performance, SEO, accessibility, and Core Web Vitals to deliver polished, production-ready experiences.",
+    tags: ["SEO", "Core Web Vitals", "Performance", "Deployment"],
   },
 ];
 

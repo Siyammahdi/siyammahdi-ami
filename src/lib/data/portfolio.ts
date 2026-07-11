@@ -4,36 +4,36 @@ export const PROFILE = {
   lastName: "Mahdi",
   initials: "SM",
   role: "Full-Stack Developer",
-  subRole: "Software Developer · Motion Systems",
-  tagline: "I build fast, considered software — end to end.",
+  subRole: "Web Applications · Motion Experiences",
+  tagline: "I build thoughtful digital products from idea to production",
   longTagline:
-    "Seven years designing and engineering web products where the seams between design, motion, and backend logic are deliberately invisible.",
+    "Software engineer focused on building modern web applications and premium interactive experiences where design, performance, and usability work together seamlessly.",
   location: "Dhaka, BD",
   timezone: "Asia/Dhaka",
-  availability: "Open to opportunities & contract work - Q3 2026",
+  availability: "Open to full-time opportunities & freelance projects",
   email: "siyammahdi1@gmail.com",
   phone: "+880 1635483536",
-  resumeUrl: "#",
+  resumeUrl: "https://drive.google.com/file/d/1XqnJyi64MqNjZwXqeiRE96MOZDDKDRM5/view?usp=drive_link",
   social: [
     { label: "GitHub", href: "https://github.com/Siyammahdi", handle: "@Siyammahdi" },
     {
       label: "LinkedIn",
       href: "https://linkedin.com/",
-      handle: "/in/siyammahdi",
+      handle: "/in/siyammahdi1",
     },
     { label: "X / Twitter", href: "https://x.com", handle: "@siyam_mahdi" },
-    { label: "Read.cv", href: "https://read.cv", handle: "/aaravmehta" },
+    { label: "Facebook", href: "https://www.facebook.com/", handle: "/siyammahdi911" },
   ],
-  stats: [
-    { label: "Years shipping", value: 3, suffix: "+" },
-    { label: "Projects launched", value: 32, suffix: "" },
-    { label: "Open-source works", value: 4800, suffix: "+" },
-    { label: "Avg. Lighthouse", value: 98, suffix: "" },
-  ],
+ stats: [
+  { label: "Years of Experience", value: 2, suffix: "+" },
+  { label: "Projects Delivered", value: 67, suffix: "+" }, // Use your actual count
+  { label: "Clients Worked With", value: 21, suffix: "+" }, // Use your actual count
+  { label: "Technologies Used", value: 15, suffix: "+" },
+],
 };
 
 export const NAV_LINKS = [
-  { label: "Index", href: "/", num: "00" },
+  { label: "Home", href: "/", num: "00" },
   { label: "About", href: "/about", num: "01" },
   { label: "Work", href: "/work", num: "02" },
   { label: "Contact", href: "/contact", num: "03" },
@@ -69,13 +69,16 @@ export const ABOUT = {
     "Next.js 16",
     "Node.js",
     "GSAP",
+    "Framer Motion",
+    "Webflow",
     "Tailwind CSS",
     "Prisma",
     "PostgreSQL",
+    "MongoDB",
     "Redis",
-    "tRPC",
     "Vercel",
     "Figma",
+    "Linux",
   ],
   services: [
     {
@@ -346,72 +349,61 @@ export const PROJECT_CATEGORIES = [
 ];
 
 export const EXPERIENCE = [
-  {
-    period: "2023 — Present",
-    role: "Founding Engineer",
-    company: "Verse Studio",
-    summary:
-      "Building a collaborative motion design tool from zero. Own the rendering pipeline, sync layer, and the React front-end. Shaped the engineering culture, hiring, and product strategy.",
-    highlights: [
-      "Designed a CRDT-based real-time canvas syncing at <40ms",
-      "Grew the codebase from 0 to 180k TypeScript LOC with 94% test coverage",
-      "Hired and onboarded 4 engineers across 3 timezones",
-    ],
-  },
-  {
-    period: "2021 — 2023",
-    role: "Senior Full-Stack Engineer",
-    company: "Halcyon",
-    summary:
-      "Lead engineer on the analytics product. Owned the design system, the streaming pipeline, and the customer-facing dashboard.",
-    highlights: [
-      "Scaled event ingestion from 80M to 2.4B events/day",
-      "Cut dashboard p95 from 1.2s to 94ms via edge caching + streaming SSR",
-      "Wrote the internal GSAP motion toolkit used by 3 product teams",
-    ],
-  },
-  {
-    period: "2019 — 2021",
-    role: "Full-Stack Engineer",
-    company: "Northwind Labs",
-    summary:
-      "Built internal tooling and customer-facing dashboards for a B2B logistics product. First engineer on the design-systems initiative.",
-    highlights: [
-      "Shipped the component library adopted by 6 product teams",
-      "Reduced bundle size by 38% through code-splitting and route-level chunks",
-      "Mentored 2 junior engineers into mid-level roles",
-    ],
-  },
-  {
-    period: "2018 — 2019",
-    role: "Software Engineer",
-    company: "Crayon Interactive",
-    summary:
-      "Agency engineer shipping marketing sites and small product MVPs for early-stage clients. Where I fell in love with interface motion.",
-    highlights: [
-      "Delivered 22 client projects with a 100% on-time rate",
-      "Introduced the team to GSAP and ScrollTrigger",
-    ],
-  },
+{
+  period: "Aug 2025 — Present",
+  role: "MERN Stack Developer",
+  company: "Techwitpro",
+  summary:
+    "Building scalable digital products, internal business platforms, and premium web experiences. Working across frontend, backend, databases, cloud deployment, and modern animation systems to deliver performant, polished, and maintainable applications.",
+  highlights: [
+    "Designed and developed production-ready web applications using modern JavaScript and TypeScript technologies",
+    "Built highly interactive marketing websites with Webflow, GSAP, and advanced motion systems",
+    "Developed scalable backend services, APIs, and database architectures with MongoDB, PostgreSQL, and modern tooling",
+  ],
+},
+{
+  period: "Mar 2025 — Jul 2025",
+  role: "Frontend Engineer",
+  company: "Jeysol",
+  summary:
+    "Developed the frontend for a restaurant management SaaS platform serving businesses in the UK. Contributed to both the online ordering experience and the POS system, focusing on performance, usability, and maintainable architecture.",
+  highlights: [
+    "Built responsive interfaces for restaurant management, online ordering, and POS workflows",
+    "Collaborated closely in design system and with backend engineers to deliver production-ready features",
+    "Improved application performance, user experience, and code maintainability across the platform",
+  ],
+},
+{
+  period: "Feb 2024 — Jan 2025",
+  role: "Web Application Developer",
+  company: "Uqidev",
+  summary:
+    "Contributed to the development of modern web applications by building responsive user interfaces, integrating APIs, and collaborating with designers and senior developers to deliver scalable, production-ready features.",
+  highlights: [
+    "Developed reusable UI components and responsive interfaces with React and Next.js",
+    "Integrated REST APIs and implemented dynamic, data-driven application features",
+    "Improved application performance, code quality, and user experience through continuous optimization",
+  ],
+},
 ];
 
 export const TESTIMONIALS = [
   {
     quote:
-      "Aarav is the rare engineer who can hold an entire product in his head — from the database schema to the easing curve on a hover state. He shipped more in his first quarter than most teams do in a year.",
-    name: "Priya Nair",
-    title: "VP Product, Halcyon",
+      "Siyam is the rare developer who can handle an entire project even in tough deadline. He shipped more in his first quarter than most teams do in a year.",
+    name: "Foysal Hossain",
+    title: "Founder & CEO, Techwitpro",
   },
   {
     quote:
-      "We hired Aarav to build a storefront and got a motion system, a performance budget, and a design language in the process. The site feels like our brand finally has a home on the web.",
-    name: "Marcus Webb",
-    title: "Founder, Atlas Apparel",
+      "It was a smooth experience to work with him and always open to feedback. He turned our ideas into a clean, professional platform and delivered exactly what we needed. I would happily work with him again.",
+    name: "An-Nahda Web",
+    title: "Founder, An-Nahda Acedemy",
   },
   {
     quote:
-      "The kind of engineer you build a company around. Thoughtful, fast, and relentlessly focused on the things that actually matter to users.",
-    name: "Lena Kowalski",
-    title: "CEO, Verse Studio",
+      "Siyam joined our team as the youngest developer, but his professionalism, calm attitude, and dedication impressed us from the start. He always delivered more than we expected.",
+    name: "Syed Shihab",
+    title: "CEO, Uqidev",
   },
 ];

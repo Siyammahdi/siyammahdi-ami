@@ -122,7 +122,7 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <div className="nav-line-item hidden md:flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald animate-pulse" />
-              <span>{time} IST</span>
+              <span>{time} BST</span>
             </div>
 
             {/* Available badge — simple, no hover expand */}
