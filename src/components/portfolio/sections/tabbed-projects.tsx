@@ -2,12 +2,12 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS, PROJECT_CATEGORIES } from "@/lib/data/portfolio";
-import RevealImage from "../reveal-image";
 import ProjectLinks from "../project-links";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -155,14 +155,11 @@ export default function TabbedProjects() {
             >
               {/* Thumbnail */}
               <div className="relative aspect-[16/10] overflow-hidden">
-                <RevealImage
+                <Image
                   src={p.thumbnail}
                   alt={p.name}
-                  width={640}
-                  height={400}
-                  direction="up"
-                  className="absolute inset-0"
-                  imageClassName="group-hover:scale-105 transition-transform duration-700"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
                 <div className="absolute top-4 left-4 flex items-center gap-2 z-10">

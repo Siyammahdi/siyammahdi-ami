@@ -144,12 +144,12 @@ export default function Loader({ onDone }: { onDone: () => void }) {
         {/* Name with line-by-line reveal — hidden via CSS class, animated by GSAP */}
         <h1 className="font-sans-display text-[14vw] sm:text-[12vw] lg:text-[9vw] leading-[0.9] tracking-[-0.045em] text-bone font-semibold text-center">
           <span className="block overflow-hidden">
-            <span className="loader-line-1 inline-block opacity-0">
+            <span className="loader-line-1 inline-block opacity-0 pb-3">
               {PROFILE.firstName}
             </span>
           </span>
           <span className="block overflow-hidden">
-            <span className="loader-line-2 inline-block italic font-display font-normal text-emerald opacity-0">
+            <span className="loader-line-2 inline-block text-emerald opacity-0">
               {PROFILE.lastName}
             </span>
           </span>

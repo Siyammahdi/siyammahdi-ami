@@ -270,12 +270,7 @@
   );
 }
 
-/* ---------- Hide default cursor on desktop only ---------- */
-@media (min-width: 769px) and (pointer: fine) {
-  * {
-    cursor: none !important;
-  }
-}
+
 
 /* ---------- Animated gradient text ---------- */
 .text-gradient {

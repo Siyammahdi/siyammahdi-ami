@@ -2,12 +2,12 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/lib/data/portfolio";
-import RevealImage from "../reveal-image";
 import ProjectLinks from "../project-links";
 import Magnetic from "../magnetic";
 
@@ -53,14 +53,11 @@ export default function WorkList() {
             {/* Thumbnail */}
             <div className="col-span-10 lg:col-span-3">
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-border">
-                <RevealImage
+                <Image
                   src={p.thumbnail}
                   alt={p.name}
-                  width={400}
-                  height={250}
-                  direction="up"
-                  className="absolute inset-0"
-                  imageClassName="group-hover:scale-105 transition-transform duration-700"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 1024px) 80vw, 25vw"
                 />
               </div>

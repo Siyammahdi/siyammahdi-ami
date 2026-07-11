@@ -181,7 +181,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute bottom-0 -right-20 h-[400px] w-[400px] rounded-full bg-amber/[0.04] blur-[120px]" />
 
       {/* Main 3-column grid: equal width (4/4/4) — left | center (headshot) | right (marquee) */}
-      <div className="relative mx-auto max-w-[1600px] w-full flex-1 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-4 items-stretch">
+      <div className="relative mx-auto max-w-[1600px] w-full flex-1  grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-4 items-stretch">
         {/* LEFT COLUMN (1/3): headline → subtitle → CTAs → stats */}
         <div className="flex flex-col justify-center">
           {/* Role label */}
@@ -196,7 +196,7 @@ export default function Hero() {
           <h1 className="font-sans-display text-[13vw] sm:text-[10vw] lg:text-[4.5vw] leading-[0.92] tracking-[-0.045em] text-bone font-semibold">
             <span className="hero-line split-line">
               <span className="word inline-block mr-[0.12em]">{PROFILE.firstName}</span>
-              <span className="word inline-block italic font-display font-normal text-emerald">
+              <span className="word inline-block  text-emerald">
                 {PROFILE.lastName}
               </span>
             </span>
@@ -254,9 +254,9 @@ export default function Hero() {
           <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[400px] w-[300px] rounded-full bg-emerald/[0.1] blur-[100px]" />
 
           {/* Headshot — anchored to bottom, mask blends edges into background */}
-          <div className="hero-headshot relative w-full max-w-[340px] lg:max-w-[380px] h-[400px] lg:h-[560px]">
+          <div className="hero-headshot relative w-full scale-120 max-w-[340px] lg:max-w-[380px] h-[400px] lg:h-[560px]">
             <Image
-              src="/images/misc/headshot-generated.png"
+              src="/images/misc/siyam.png"
               alt={`${PROFILE.name} — ${PROFILE.role}`}
               fill
               priority
@@ -290,7 +290,7 @@ export default function Hero() {
         </div>
 
         {/* RIGHT COLUMN (1/3): vertical marquee with CSS mask (no overlay) */}
-        <div className="hero-marquee-col relative h-[520px] lg:h-[640px] overflow-hidden">
+        <div className="hero-marquee-col relative h-[520px] lg:h-[640px] overflow-hidden w-2/3 ml-auto">
           {/* CSS mask — fades top and bottom without solid color overlay */}
           <div
             className="absolute inset-0"
@@ -309,13 +309,13 @@ export default function Hero() {
             </div>
 
             {/* Vertical marquee track — bigger, more creative cards */}
-            <div className="hero-vmarquee-track flex flex-col gap-4 px-1 pt-8">
+            <div className="hero-vmarquee-track flex flex-col gap-12 px-1 pt-8">
               {[...GHOST_CARDS, ...GHOST_CARDS].map((card, i) => {
                 const Icon = card.icon;
                 return (
                   <div
                     key={i}
-                    className="ghost-card group relative rounded-2xl border border-border bg-card/60 backdrop-blur-md p-4 hover:border-emerald/40 hover:bg-card/80 transition-all duration-300 overflow-hidden"
+                    className="ghost-card group relative rounded-2xl bg-card/30 backdrop-blur-md p-4 hover:border-emerald/40 hover:bg-card/80 transition-all duration-300 overflow-hidden"
                   >
                     {/* Accent line at top */}
                     <div

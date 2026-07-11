@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS, PROFILE } from "@/lib/data/portfolio";
+import Image from "next/image";
 
 export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
@@ -67,24 +68,32 @@ export default function Navbar() {
       >
         <div className="mx-auto max-w-[1600px] px-6 lg:px-10 flex items-center justify-between">
           {/* Logo */}
-          <Link
-            href="/"
-            className="nav-line-item group flex items-center gap-3"
-            aria-label="Home"
-          >
-            <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-emerald text-emerald font-mono text-xs font-bold">
-              {PROFILE.initials}
-              <span className="absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full bg-emerald animate-pulse" />
-            </span>
-            <span className="hidden sm:flex flex-col leading-none">
-              <span className="font-display text-sm text-bone">
-                {PROFILE.name}
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                {PROFILE.role}
-              </span>
-            </span>
-          </Link>
+<Link
+  href="/"
+  className="nav-line-item group flex items-center gap-3"
+  aria-label="Home"
+>
+  <span className="relative inline-flex h-10 w-10 overflow-hidden rounded-full border border-emerald">
+    <Image
+      src="/images/misc/avatar.png" // Place your image in /public/images/avatar.jpg
+      alt={PROFILE.name}
+      fill
+      className="object-cover"
+      priority
+    />
+
+    <span className="absolute right-0.5 top-0.5 h-2 w-2 z-[100] rounded-full border border-background bg-emerald animate-pulse" />
+  </span>
+
+  <span className="hidden sm:flex flex-col leading-none">
+    <span className="font-display text-sm text-bone">
+      {PROFILE.name}
+    </span>
+    <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+      {PROFILE.role}
+    </span>
+  </span>
+</Link>
 
           {/* Desktop nav — no numbers, no magnetic effect */}
           <nav className="hidden lg:flex items-center gap-1 nav-line-item">
