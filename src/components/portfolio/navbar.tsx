@@ -82,7 +82,7 @@ export default function Navbar() {
       priority
     />
 
-    <span className="absolute right-0.5 top-0.5 h-2 w-2 z-[100] rounded-full border border-background bg-emerald animate-pulse" />
+    {/* <span className="absolute right-0.5 top-0.5 h-2 w-2 z-[100] rounded-full border border-background bg-emerald animate-pulse" /> */}
   </span>
 
   <span className="hidden sm:flex flex-col leading-none">

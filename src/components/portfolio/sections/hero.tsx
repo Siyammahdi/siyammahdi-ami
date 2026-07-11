@@ -145,17 +145,33 @@ export default function Hero() {
         ease: "none",
       });
 
-      // Parallax on scroll for headshot
-      gsap.to(".hero-headshot", {
-        yPercent: -6,
-        ease: "none",
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 1,
-        },
-      });
+     // Parallax
+gsap.to(".hero-headshot", {
+  yPercent: -6,
+  ease: "none",
+  scrollTrigger: {
+    trigger: rootRef.current,
+    start: "top top",
+    end: "bottom top",
+    scrub: 1,
+  },
+});
+
+// Scale up while scrolling
+gsap.fromTo(
+  ".hero-headshot",
+  { scale: 1 },
+  {
+    scale: 3, // adjust to taste
+    ease: "none",
+    scrollTrigger: {
+      trigger: rootRef.current,
+      start: "top top",
+      end: "bottom top",
+      scrub: 1,
+    },
+  }
+);
     },
     { scope: rootRef }
   );
